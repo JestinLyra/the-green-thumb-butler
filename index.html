@@ -211,6 +211,8 @@ nav a svg.pic{width:32px;height:32px}nav a{line-height:1.25;opacity:.92}nav a[ar
 .pc .tx{min-width:0;flex:1}.pc .nm,.pc .bot,.pc .tags{padding:0}.pc .nm{font-size:16.5px}.pc .bot{font-size:13.5px;margin-top:3px}
 .fav{border:0;background:none;width:56px;height:64px;flex:none;display:grid;place-items:center;padding:0}.fav svg{width:31px;height:31px;transition:transform .15s}.fav:active svg{transform:scale(1.25)}
 @media(prefers-reduced-motion:reduce){.fav svg{transition:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.seg button[data-v=fav]{padding:4px 16px;display:grid;place-items:center;position:relative}.seg button[data-v=fav] svg{width:28px;height:28px}
 
 </style>
 </head>
@@ -460,7 +462,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.11.0', DAY = 864e5;
+const VERSION = '1.12.0', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -580,8 +582,8 @@ const cleanProject = p => ({ id: str(p.id, 80) || uid(), title: str(p.title, 200
 let F = { tab: 'all', where: 'all', q: '' }, proj = 'ongoing', route = ['today'], heroUrl = null, scrolls = {};
 const seg = (name, opts, cur) => `<div class="seg ${name === 'proj' ? 'big' : name}" role="group">${opts.map(([v, l]) => `<button data-act="seg" data-n="${name}" data-v="${v}" aria-pressed="${v === cur}">${l}</button>`).join('')}</div>`;
 const img = (p, cls = 'ph') => thumbs[p.id] ? `<img src="${thumbs[p.id]}" alt="" loading="lazy">` : cls === 'ph' ? `<span class="ph" style="display:grid;place-items:center;padding:10px">${I.plant}</span>` : I.plant;
-const inWhere = p => F.where === 'all' || p.location.toLowerCase() === F.where;
-const whereSeg = () => seg('where', [['all', 'All'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor']], F.where);
+const inWhere = p => F.where === 'all' || (F.where === 'fav' ? p.fav : false) || p.location.toLowerCase() === F.where;
+const whereSeg = () => seg('where', [['all', 'All'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor'], ['fav', pic('hearton') + '<span class="vh">Favourites</span>']], F.where);
 const dueCount = () => S.plants.filter(p => late(p) >= 0).length;
 const intervalText = d => d === 1 ? 'Daily' : `${d} days`;
 
@@ -614,7 +616,7 @@ function vGrid(diary) {
 }
 function cards(diary) {
   const q = CARE.norm(F.q), l = S.plants.filter(inWhere).filter(p => !q || CARE.norm(`${p.name} ${p.botanical} ${p.common}`).includes(q)).sort(byName);
-  return l.length ? `<div class="grid">${l.map(p => `<article class="pc"><button class="pcopen" data-act="${diary ? 'opendiary' : 'open'}" data-id="${esc(p.id)}"><span class="im">${img(p, 'big')}</span><span class="tx"><span class="nm">${esc(p.name)}</span><span class="bot">${esc(p.botanical)}</span>${diary && active(p).length ? `<span class="tags">${active(p).map(k => `<span class="tag ${k}">${EVT[k]}</span>`).join('')}</span>` : ''}</span></button><button class="fav" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${!!p.fav}" aria-label="Favourite ${esc(p.name)}">${pic(p.fav ? 'hearton' : 'heart')}</button></article>`).join('')}</div>` : `<div class="empty"><h3>No plants match</h3><p>Try another name or choose All.</p></div>`;
+  return l.length ? `<div class="grid">${l.map(p => `<article class="pc"><button class="pcopen" data-act="${diary ? 'opendiary' : 'open'}" data-id="${esc(p.id)}"><span class="im">${img(p, 'big')}</span><span class="tx"><span class="nm">${esc(p.name)}</span><span class="bot">${esc(p.botanical)}</span>${diary && active(p).length ? `<span class="tags">${active(p).map(k => `<span class="tag ${k}">${EVT[k]}</span>`).join('')}</span>` : ''}</span></button><button class="fav" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${!!p.fav}" aria-label="Favourite ${esc(p.name)}">${pic(p.fav ? 'hearton' : 'heart')}</button></article>`).join('')}</div>` : F.where === 'fav' && !q ? `<div class="empty">${pic('hearton')}<h3>No favourites yet</h3><p>Choose All, then tap the heart on any plant.</p></div>` : `<div class="empty"><h3>No plants match</h3><p>Try another name or choose All.</p></div>`;
 }
 const hero = p => `<div class="hero"><button class="shot" data-act="photo" data-id="${esc(p.id)}" aria-label="Change photo">${thumbs[p.id] ? `<img id="heroimg" src="${thumbs[p.id]}" alt="${esc(p.name)}">` : `<span>${I.plant}<br>Add a photo</span>`}</button>
   <div><h1 class="title">${esc(p.name)}</h1><p class="bot" style="font-size:16px">${esc(p.botanical || 'Botanical name not set')}</p>${p.common ? `<p class="small">Also called ${esc(p.common)}</p>` : ''}
