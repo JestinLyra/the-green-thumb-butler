@@ -15,7 +15,7 @@
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500..900;1,500..800&display=swap">
 <style>
 :root{--ink:#14261d;--mute:#53675c;--livery:#2a6b46;--plum:#6b46b5;--lilac:#d3c2f0;--lil2:#e6dcf7;--plumink:#3d2f63;--leaf:#2c7a4b;--paper:#f8f5fd;--card:#fff;--line:#e4dcf2;--alert:#a01648;
---d3:#fbe596;--d3l:#fffae3;--d6:#a3d0f7;--d6l:#e2f1fd;--d10:#d3e9fb;--d10l:#f2f9fe;--d11:#fff;--d11l:#fff;--nav:64px}
+--d3:#fdf3cb;--d3l:#fffdf3;--d6:#a3d0f7;--d6l:#e2f1fd;--d10:#eaf5fe;--d10l:#fafdff;--d11:#fff;--d11l:#fff;--nav:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{color-scheme:light;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Nunito,ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;overflow-wrap:anywhere}
@@ -187,6 +187,13 @@ header{background:#bdebd0}.brand span{color:#24513a}
 .seg.tab button[data-v=next]{background:#bdebd0;color:#14402a;font-weight:800}
 .seg.tab button[data-v=next][aria-pressed=true]{box-shadow:inset 0 0 0 3px #2a7a50}
 @media(min-width:351px){.seg.tab{flex-wrap:nowrap}}
+.b3{box-shadow:0 0 0 1px #f3e6b4}.b10{box-shadow:0 0 0 1px #d3e6f6}
+/* Tile: pH in the strip, sun bottom left, drop and circle-back together bottom right */
+.tile{position:relative}.tile .band{color:#7f8692}
+.tile .sun{margin:auto 0 7px 7px;align-self:flex-start;display:flex}.tile .sun svg{width:29px;height:29px}
+.tile .do{position:absolute;right:4px;bottom:3px;display:flex;gap:0;padding:0}
+.tile .do button{width:35px;height:42px}.tile .do svg{width:34px;height:34px}
+@media(min-width:351px) and (max-width:385px){.tile .do button{width:33px;height:38px}.tile .do svg{width:31px;height:31px}.tile .sun{margin-bottom:6px}.tile .sun svg{width:26px;height:26px}}
 
 </style>
 </head>
@@ -216,8 +223,8 @@ header{background:#bdebd0}.brand span{color:#24513a}
 
 <radialGradient id="g-drop" cx=".36" cy=".5" r=".75"><stop offset="0" stop-color="#d8f0ff"/><stop offset=".5" stop-color="#86c9fa"/><stop offset="1" stop-color="#3f94e0"/></radialGradient>
 <symbol id="drop" viewBox="0 0 48 48"><path d="M24 4C25 4 38 18.5 38 28.500a14 14 0 0 1-28 0C10 18.5 23 4 24 4Z"/></symbol>
-<linearGradient id="g-arrow" gradientUnits="userSpaceOnUse" x1="10" y1="6" x2="38" y2="42"><stop offset="0" stop-color="#b0edcb"/><stop offset=".5" stop-color="#66cf9b"/><stop offset="1" stop-color="#2f9f6d"/></linearGradient>
-<linearGradient id="g-arrow2" gradientUnits="userSpaceOnUse" x1="38" y1="40" x2="10" y2="6"><stop offset="0" stop-color="#93e2b6"/><stop offset=".5" stop-color="#58c48f"/><stop offset="1" stop-color="#2f9f6d"/></linearGradient>
+<linearGradient id="g-arrow" gradientUnits="userSpaceOnUse" x1="10" y1="6" x2="38" y2="42"><stop offset="0" stop-color="#e6e8ed"/><stop offset=".5" stop-color="#c6cad3"/><stop offset="1" stop-color="#a0a7b4"/></linearGradient>
+<linearGradient id="g-arrow2" gradientUnits="userSpaceOnUse" x1="38" y1="40" x2="10" y2="6"><stop offset="0" stop-color="#dcdfe5"/><stop offset=".5" stop-color="#bcc1cb"/><stop offset="1" stop-color="#a0a7b4"/></linearGradient>
 <symbol id="i-watered" viewBox="0 0 48 48"><ellipse cx="24" cy="44.5" rx="12" ry="2.6" fill="url(#g-shade)"/><use href="#drop" width="48" height="48" fill="url(#g-drop)"/><path d="M16 30c0-5 2.5-10 5.5-14.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".9"/><circle cx="17.5" cy="35" r="1.8" fill="#fff" opacity=".9"/></symbol>
 <symbol id="i-notyet" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="13" ry="2.4" fill="url(#g-shade)"/><path d="M11.3 17.1A14 14 0 0 1 32.6 12.0" fill="none" stroke="url(#g-arrow)" stroke-width="5.8" stroke-linecap="round"/><path d="M38.1 18.5L27.3 16.5L38.0 7.5Z" fill="url(#g-arrow)" stroke="url(#g-arrow)" stroke-width="2.4" stroke-linejoin="round"/><g transform="rotate(180 24 23)"><path d="M11.3 17.1A14 14 0 0 1 32.6 12.0" fill="none" stroke="url(#g-arrow2)" stroke-width="5.8" stroke-linecap="round"/><path d="M38.1 18.5L27.3 16.5L38.0 7.5Z" fill="url(#g-arrow2)" stroke="url(#g-arrow2)" stroke-width="2.4" stroke-linejoin="round"/></g><path d="M11.4 14.5A15.2 15.2 0 0 1 23.5 7.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".75"/></symbol>
 <linearGradient id="g-grey" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#f4f5f8"/><stop offset=".5" stop-color="#c3c8d3"/><stop offset="1" stop-color="#8b93a5"/></linearGradient>
@@ -412,7 +419,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.7.0', DAY = 864e5;
+const VERSION = '1.8.0', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -540,8 +547,8 @@ function tile(p) {
   const n = late(p), id = esc(p.id), nm = esc(p.name);
   const when = n > 0 ? `${n} day${n > 1 ? 's' : ''} late` : n === 0 ? 'Today' : n === -1 ? 'Tomorrow' : `In ${-n} days`;
   return `<article class="tile ${band(p.interval)}"><button class="open" data-act="open" data-id="${id}" aria-label="${nm}. ${when}. Check every ${intervalText(p.interval)}. ${SUN[p.sun]}. ${PH[p.ph]}. Open care guide">
-  <span class="band"><span>${intervalText(p.interval)}</span><span class="needs">${I[p.sun]}${I[p.ph]}</span></span>
-  <span class="nm">${nm}</span><span class="when ${n > 0 ? 'late' : ''}">${when}</span></button>
+  <span class="band"><span>${intervalText(p.interval)}</span><span class="needs">${I[p.ph]}</span></span>
+  <span class="nm">${nm}</span><span class="when ${n > 0 ? 'late' : ''}">${when}</span><span class="sun">${I[p.sun]}</span></button>
   <div class="do"><button data-act="water" data-id="${id}" aria-label="${nm} watered">${pic('watered')}</button><button data-act="notyet" data-id="${id}" aria-label="${nm} is still moist, remind me again">${pic('notyet')}</button></div></article>`;
 }
 function vToday() {
