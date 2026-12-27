@@ -190,11 +190,11 @@ header{background:#bdebd0}.brand span{color:#24513a}
 .b3{box-shadow:0 0 0 1px #f3e6b4}.b10{box-shadow:0 0 0 1px #d3e6f6}
 /* Tile: pH in the strip, sun bottom left, drop and circle-back together bottom right */
 .tile{position:relative}.tile .band{color:#7f8692}
-.tile .sun{margin:auto 0 3px 4px;align-self:flex-start;display:flex}.tile .sun svg{width:40px;height:40px}
-.tile .do{position:absolute;right:4px;bottom:3px;display:flex;gap:0;padding:0}
-.tile .do button{width:32px;height:42px}.tile .do svg{width:28px;height:28px}
-@media(min-width:351px) and (max-width:385px){.tile .do button{width:31px;height:38px}.tile .do svg{width:26px;height:26px}.tile .sun svg{width:37px;height:37px}}
-@media(min-width:405px),(max-width:350px){.tile .sun{margin-left:6px}.tile .sun svg{width:44px;height:44px}.tile .do button{width:35px;height:44px}.tile .do svg{width:31px;height:31px}}
+.tile .sun{margin:auto 0 1px 3px;align-self:flex-start;display:flex}.tile .sun svg{width:44px;height:44px}
+.tile .do{position:absolute;right:4px;bottom:2px;display:flex;gap:0;padding:0}
+.tile .do button{width:31px;height:42px}.tile .do svg{width:24px;height:24px}
+@media(min-width:351px) and (max-width:385px){.tile .do button{width:30px;height:39px}.tile .do svg{width:23px;height:23px}.tile .sun svg{width:39px;height:39px}}
+@media(min-width:405px),(max-width:350px){.tile .sun{margin:auto 0 2px 5px}.tile .sun svg{width:49px;height:49px}.tile .do button{width:34px;height:44px}.tile .do svg{width:27px;height:27px}}
 
 </style>
 </head>
@@ -420,7 +420,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.8.1', DAY = 864e5;
+const VERSION = '1.8.2', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
