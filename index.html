@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Green Thumb Butler</title>
 <meta name="description" content="Plant watering checks, care guides, projects and diary.">
-<meta name="theme-color" content="#d3c2f0">
+<meta name="theme-color" content="#bdebd0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plant Butler">
 <link rel="manifest" href="manifest.webmanifest">
@@ -180,6 +180,13 @@ nav a{height:auto;border-radius:22px;font-weight:700;font-size:12px;gap:0}nav a[
 .b11 .open{background:none}.sw{box-shadow:inset 0 0 0 1px rgba(61,47,99,.14)}
 .tile .do button{background:none}.tile .do svg{width:37px;height:37px}
 @media(min-width:351px) and (max-width:385px){.tile .do svg{width:34px;height:34px}}
+header{background:#bdebd0}.brand span{color:#24513a}
+.late,.tile .when.late{color:#646b76}
+.seg button[aria-pressed=true]{background:var(--plum);color:#fff}
+.seg.tab{gap:6px}.seg.tab button{flex:1 1 auto;padding:6px 11px;white-space:nowrap;font-size:14.5px}
+.seg.tab button[data-v=next]{background:#bdebd0;color:#14402a;font-weight:800}
+.seg.tab button[data-v=next][aria-pressed=true]{box-shadow:inset 0 0 0 3px #2a7a50}
+@media(min-width:351px){.seg.tab{flex-wrap:nowrap}}
 
 </style>
 </head>
@@ -209,8 +216,8 @@ nav a{height:auto;border-radius:22px;font-weight:700;font-size:12px;gap:0}nav a[
 
 <radialGradient id="g-drop" cx=".36" cy=".5" r=".75"><stop offset="0" stop-color="#d8f0ff"/><stop offset=".5" stop-color="#86c9fa"/><stop offset="1" stop-color="#3f94e0"/></radialGradient>
 <symbol id="drop" viewBox="0 0 48 48"><path d="M24 4C25 4 38 18.5 38 28.500a14 14 0 0 1-28 0C10 18.5 23 4 24 4Z"/></symbol>
-<linearGradient id="g-arrow" gradientUnits="userSpaceOnUse" x1="10" y1="6" x2="38" y2="42"><stop offset="0" stop-color="#c9b4f7"/><stop offset=".5" stop-color="#9a7be6"/><stop offset="1" stop-color="#6b46b5"/></linearGradient>
-<linearGradient id="g-arrow2" gradientUnits="userSpaceOnUse" x1="38" y1="40" x2="10" y2="6"><stop offset="0" stop-color="#b79cf2"/><stop offset=".5" stop-color="#8f6fe0"/><stop offset="1" stop-color="#6b46b5"/></linearGradient>
+<linearGradient id="g-arrow" gradientUnits="userSpaceOnUse" x1="10" y1="6" x2="38" y2="42"><stop offset="0" stop-color="#b0edcb"/><stop offset=".5" stop-color="#66cf9b"/><stop offset="1" stop-color="#2f9f6d"/></linearGradient>
+<linearGradient id="g-arrow2" gradientUnits="userSpaceOnUse" x1="38" y1="40" x2="10" y2="6"><stop offset="0" stop-color="#93e2b6"/><stop offset=".5" stop-color="#58c48f"/><stop offset="1" stop-color="#2f9f6d"/></linearGradient>
 <symbol id="i-watered" viewBox="0 0 48 48"><ellipse cx="24" cy="44.5" rx="12" ry="2.6" fill="url(#g-shade)"/><use href="#drop" width="48" height="48" fill="url(#g-drop)"/><path d="M16 30c0-5 2.5-10 5.5-14.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".9"/><circle cx="17.5" cy="35" r="1.8" fill="#fff" opacity=".9"/></symbol>
 <symbol id="i-notyet" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="13" ry="2.4" fill="url(#g-shade)"/><path d="M11.3 17.1A14 14 0 0 1 32.6 12.0" fill="none" stroke="url(#g-arrow)" stroke-width="5.8" stroke-linecap="round"/><path d="M38.1 18.5L27.3 16.5L38.0 7.5Z" fill="url(#g-arrow)" stroke="url(#g-arrow)" stroke-width="2.4" stroke-linejoin="round"/><g transform="rotate(180 24 23)"><path d="M11.3 17.1A14 14 0 0 1 32.6 12.0" fill="none" stroke="url(#g-arrow2)" stroke-width="5.8" stroke-linecap="round"/><path d="M38.1 18.5L27.3 16.5L38.0 7.5Z" fill="url(#g-arrow2)" stroke="url(#g-arrow2)" stroke-width="2.4" stroke-linejoin="round"/></g><path d="M11.4 14.5A15.2 15.2 0 0 1 23.5 7.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".75"/></symbol>
 <linearGradient id="g-grey" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#f4f5f8"/><stop offset=".5" stop-color="#c3c8d3"/><stop offset="1" stop-color="#8b93a5"/></linearGradient>
@@ -405,7 +412,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.6.0', DAY = 864e5;
+const VERSION = '1.7.0', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -521,8 +528,8 @@ function cleanPlant(p) {
 const cleanProject = p => ({ id: str(p.id, 80) || uid(), title: str(p.title, 200) || 'Untitled project', status: PST[p.status] ? p.status : 'future', date: /^\d{4}-\d\d-\d\d$/.test(p.date) ? p.date : '', notes: str(p.notes), plantId: str(p.plantId, 80), mats: (Array.isArray(p.mats) ? p.mats : []).map(m => ({ id: str(m.id, 60) || uid(), t: str(m.t, 300), ok: !!m.ok })).filter(m => m.t) });
 
 /* ---------- Views ---------- */
-let F = { when: 'due', where: 'all', q: '' }, proj = 'ongoing', route = ['today'], heroUrl = null, scrolls = {};
-const seg = (name, opts, cur) => `<div class="seg ${name === 'where' ? '' : 'big'}" role="group">${opts.map(([v, l]) => `<button data-act="seg" data-n="${name}" data-v="${v}" aria-pressed="${v === cur}">${l}</button>`).join('')}</div>`;
+let F = { tab: 'all', where: 'all', q: '' }, proj = 'ongoing', route = ['today'], heroUrl = null, scrolls = {};
+const seg = (name, opts, cur) => `<div class="seg ${name === 'proj' ? 'big' : name}" role="group">${opts.map(([v, l]) => `<button data-act="seg" data-n="${name}" data-v="${v}" aria-pressed="${v === cur}">${l}</button>`).join('')}</div>`;
 const img = (p, cls = 'ph') => thumbs[p.id] ? `<img src="${thumbs[p.id]}" alt="" loading="lazy">` : cls === 'ph' ? `<span class="ph" style="display:grid;place-items:center;padding:10px">${I.plant}</span>` : I.plant;
 const inWhere = p => F.where === 'all' || p.location.toLowerCase() === F.where;
 const whereSeg = () => seg('where', [['all', 'All'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor']], F.where);
@@ -540,14 +547,14 @@ function tile(p) {
 function vToday() {
   const h = new Date().getHours(), hi = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening', c = dueCount();
   if (!S.plants.length) return `<h1 class="title">${hi}.</h1>` + welcome();
-  const rows = S.plants.filter(inWhere), dueR = rows.filter(p => late(p) >= 0), next = rows.filter(p => late(p) < 0);
-  const list = (F.when === 'due' ? dueR : next).sort((a, b) => late(b) - late(a) || byName(a, b));
+  const next = F.tab === 'next', coming = S.plants.filter(p => late(p) < 0);
+  const list = (next ? coming : S.plants.filter(p => late(p) >= 0 && (F.tab === 'all' || p.location.toLowerCase() === F.tab))).sort((a, b) => late(b) - late(a) || byName(a, b));
   return `<h1 class="title">${hi}. ${c ? `${c} plant${c > 1 ? 's need' : ' needs'} a water check.` : 'Every plant is attended to.'}</h1>
   <p class="sub">Feel the soil first. Tap ${pic('watered')} once watered, or ${pic('notyet')} to be reminded again.</p>
-  ${seg('when', [['due', `Check now (${dueR.length})`], ['next', `Coming up (${next.length})`]], F.when)}${whereSeg()}
+  ${seg('tab', [['all', 'All'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor'], ['next', `Coming up (${coming.length})`]], F.tab)}
   <details class="key"><summary>What the colours and icons mean</summary><div class="keys"><ul><li><i class="sw" style="background:var(--d3)"></i>Up to 3 days</li><li><i class="sw" style="background:var(--d6)"></i>4–6 days</li><li><i class="sw" style="background:var(--d10)"></i>7–10 days</li><li><i class="sw" style="background:var(--d11)"></i>11 days or more</li><li>${pic('watered')}Watered</li><li>${pic('notyet')}Still moist, remind me again</li></ul>
   <ul><li>${I.full}Full sun, 6+ hours</li><li>${I.part}Partial shade</li><li>${I.indirect}Indirect sunlight</li><li>${I.low}Low light is fine</li><li>${I.acid}Acid-loving soil</li><li>${I.neutral}Neutral soil</li><li>${I.alkaline}Alkaline soil</li></ul></div></details>
-  ${list.length ? `<div class="tiles">${list.map(tile).join('')}</div>` : `<div class="empty">${LOGO}<h3>${F.when === 'due' ? 'Nothing to check here' : 'Nothing coming up here'}</h3><p>${F.when === 'due' ? 'See Coming up for the next plants.' : 'Plants appear here once they are watered.'}</p></div>`}`;
+  ${list.length ? `<div class="tiles">${list.map(tile).join('')}</div>` : `<div class="empty">${LOGO}<h3>${next ? 'Nothing coming up' : 'Nothing to check here'}</h3><p>${next ? 'Plants appear here once they are watered.' : 'Tap Coming up to see the next plants.'}</p></div>`}`;
 }
 const welcome = () => `<div class="empty">${LOGO}<h3>Your plants are not here yet</h3><p>Bring in your Plant Secretary backup with its photos and history, or add a plant.</p><button class="btn go" data-act="backup">Restore a backup</button><button class="btn" data-act="addplant">Add a plant</button></div>`;
 function vGrid(diary) {
@@ -743,7 +750,7 @@ async function restore(file) {
       if (memory) { Object.keys(memPhotos).forEach(k => delete memPhotos[k]); out.forEach(([k, b]) => memPhotos[k] = b); }
       else await tx(['state', 'photos', 'thumbs'], 'readwrite', t => { const p = t.objectStore('photos'), h = t.objectStore('thumbs'); p.clear(); h.clear(); out.forEach(([k, b, s]) => { p.put(b, k); h.put(s, k); }); t.objectStore('state').put(next, 'main'); });
       S = next; Object.keys(thumbs).forEach(k => setThumb(k)); out.forEach(([k, , s]) => setThumb(k, s));
-      dlg.close(); F = { when: 'due', where: 'all', q: '' }; if (location.hash === '#today') render(); else location.hash = 'today';
+      dlg.close(); F = { tab: 'all', where: 'all', q: '' }; if (location.hash === '#today') render(); else location.hash = 'today';
       setTimeout(() => toast(`Restored ${S.plants.length} plants and ${out.length} photos${bad ? `. ${bad} photos could not be read` : ''}`), 60);
     } catch (e) { console.error(e); sheet(`<h2>Restore did not finish</h2><p>Your previous data is unchanged. Free up some space on your device and try again.</p><div class="row"><button class="btn go">OK</button></div>`); }
     finally { dlg.removeEventListener('cancel', stop); }
