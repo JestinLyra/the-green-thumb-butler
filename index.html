@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Green Thumb Butler</title>
+<meta name="description" content="Plant watering checks, care guides, projects and diary.">
+<meta name="theme-color" content="#173f2d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plant Butler">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--ink:#14261d;--mute:#53675c;--livery:#173f2d;--leaf:#2c7a4b;--paper:#f3f6f4;--card:#fff;--line:#d9e2dc;--alert:#b3361f;
+--d3:#a9d3f5;--d3l:#e3f1fc;--d6:#a6e0cf;--d6l:#e2f5ef;--d10:#f6dc83;--d10l:#fdf5d8;--d11:#efb595;--d11l:#fcece3;--nav:64px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid #e0a21b;outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:var(--livery);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+header .wrap{display:flex;align-items:center;gap:12px}
+.logo{width:50px;flex:none}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:19px;line-height:1.15;font-weight:700}
+.brand span{display:block;line-height:1.35;font-size:13.5px;color:#cfe3d7}
+.hbtn{border:1px solid #5b8a72;background:none;color:#fff;border-radius:10px;min-height:44px;padding:4px 12px;font-weight:600;font-size:14px;position:relative}
+.hbtn.due::after{content:"";position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#ffc93d}
+main.wrap{padding-top:18px;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 90px);min-height:80vh}
+.title{font-size:25px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mute);margin-top:4px}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{max-width:860px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav a{height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:600;color:var(--mute);text-decoration:none;position:relative}
+nav a svg{width:25px;height:25px}
+nav a[aria-current]{color:var(--livery)}
+nav a[aria-current]::before{content:"";position:absolute;top:0;width:44px;height:3px;border-radius:0 0 3px 3px;background:var(--leaf)}
+.count{position:absolute;top:6px;left:calc(50% + 8px);background:var(--alert);color:#fff;border-radius:9px;font-size:11px;line-height:18px;min-width:18px;padding:0 5px;text-align:center}
+.seg{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:42px;padding:6px 13px;font-weight:600;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--livery);border-color:var(--livery);color:#fff}
+.key{margin:14px 0;font-size:13.5px}
+.key summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--mute)}
+.key ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
+.key li{display:flex;gap:8px;align-items:center}
+.key svg{width:24px;height:24px;flex:none}
+.sw{width:24px;height:24px;border-radius:7px;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:12px;margin-top:14px}
+.tile{border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--l)}
+.b3{--c:var(--d3);--l:var(--d3l)}.b6{--c:var(--d6);--l:var(--d6l)}.b10{--c:var(--d10);--l:var(--d10l)}.b11{--c:var(--d11);--l:var(--d11l)}
+.tile .open{border:0;background:none;text-align:left;padding:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;flex:1}
+.tile .band{background:var(--c);padding:7px 11px;display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.tile .who{display:flex;gap:9px;padding:10px 11px 6px;align-items:center}
+.tile .who img,.tile .who .ph{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.nm{font-weight:700;font-size:15px;line-height:1.2;display:block}
+.bot{font-style:italic;font-size:12.5px;color:var(--mute);line-height:1.25;display:block;margin-top:2px}
+.needs{display:grid;gap:4px;padding:2px 11px 10px;font-size:13px}
+.needs span{display:flex;gap:7px;align-items:center}
+.needs svg{width:21px;height:21px;flex:none}
+.late{color:var(--alert)}
+.tile .do{display:grid;grid-template-columns:1.25fr 1fr;gap:6px;padding:0 9px 9px}
+.btn{border:1px solid #b9c9bf;background:#fff;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:650;font-size:15px;text-align:center;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn.go{background:var(--livery);border-color:var(--livery);color:#fff}
+.btn.bad{color:var(--alert);border-color:#dfb2a8}
+.btn:disabled{opacity:.55}
+.tile .btn{padding:6px 4px;font-size:14px}
+.tools{display:flex;gap:8px;margin-top:14px}
+.tools input{flex:1;min-width:0}
+input,select,textarea{width:100%;border:1px solid #b9c9bf;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;min-height:46px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--leaf);flex:none;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.pc{border:0;background:#fff;border-radius:16px;overflow:hidden;padding:0 0 11px;text-align:left;display:block}
+.pc .im{aspect-ratio:1;width:100%;display:grid;place-items:center;background:#e2ebe5;margin-bottom:9px;position:relative}
+.pc img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pc .im svg{width:60px;opacity:.55}
+.pc .nm,.pc .bot,.pc .tags{padding:0 11px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:12px;font-weight:650;border-radius:6px;padding:2px 7px;background:#e7eeea}
+.tag.flower{background:#fbdcea}.tag.fruit{background:#fbdfc4}.tag.sick{background:#f7e39a}.tag.pest{background:#f4c6bc}
+.empty{text-align:center;padding:44px 12px;color:var(--mute)}
+.empty svg{width:92px;margin-bottom:12px}.empty h3{color:var(--ink);font-size:19px;margin-bottom:5px}
+.empty .btn{margin:14px 4px 0}
+.back{border:0;background:none;padding:8px 12px 8px 0;font-weight:650;color:var(--leaf);min-height:44px}
+.hero{display:grid;gap:14px;margin-top:2px}
+.hero .shot{border:0;padding:0;border-radius:18px;overflow:hidden;background:#e2ebe5;width:100%;aspect-ratio:4/3;display:grid;place-items:center;color:var(--mute);font-weight:600}
+.hero .shot img{width:100%;height:100%;object-fit:cover}.hero .shot svg{width:84px;opacity:.6}
+.facts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14.5px}
+.facts span{display:flex;gap:7px;align-items:center}.facts svg{width:23px;height:23px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.acts .btn{flex-direction:column;gap:3px;font-size:13.5px;padding:9px 4px}.acts svg{width:25px;height:25px}
+.sec{background:#fff;border-radius:16px;padding:15px 16px;margin-top:12px}
+.sec h3{font-size:17px;margin-bottom:5px;display:flex;gap:8px;align-items:center}.sec h3 svg{width:23px;height:23px;flex:none}
+.sec p+p{margin-top:7px}.small{font-size:13.5px;color:var(--mute)}
+.buy{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.buy a,.src a{color:#1a6a3d;text-underline-offset:3px}
+.src{padding-left:18px;margin:6px 0 0;font-size:14px;display:grid;gap:6px}
+.step{display:flex;align-items:center;gap:10px;margin-top:9px}
+.step button{width:48px;height:48px;border-radius:12px;border:1px solid #b9c9bf;background:#fff;font-size:23px}
+.step output{font-weight:700;font-size:18px;min-width:86px;text-align:center}
+.log{width:100%;border-collapse:collapse;margin-top:6px}
+.log td,.log th{padding:9px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+.log tr:first-child>*{border-top:0}
+.log th{font-weight:650;width:38%}
+.hist{list-style:none;margin:6px 0 0;padding:0}
+.hist li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.hist li>div{flex:1;min-width:0}
+.x{border:0;background:none;color:var(--mute);min-width:44px;min-height:44px;margin:-8px -10px -8px 0;font-size:14px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row .btn{flex:1}
+.proj{background:#fff;border-radius:16px;padding:15px 16px;margin-top:12px}
+.proj h3{font-size:18px}.proj .meta{font-size:13.5px;color:var(--mute);margin-top:2px}
+.mats{list-style:none;padding:0;margin:9px 0 0}
+.mats li{display:flex;align-items:center;gap:2px}
+.mats label{display:flex;gap:10px;align-items:center;flex:1;min-height:42px}
+.mats input:checked+span{text-decoration:line-through;color:var(--mute)}
+.addm{display:flex;gap:8px;margin-top:8px}.addm input{flex:1}
+.hd{margin-top:24px;font-size:18px}
+.pre{white-space:pre-wrap}
+dialog{border:0;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:560px;margin:auto auto 0;max-height:90dvh;overflow:auto;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(12,30,21,.5)}
+@media(min-width:620px){dialog{margin:auto;border-radius:20px}.hero{grid-template-columns:300px 1fr;align-items:center}.acts{grid-template-columns:repeat(6,1fr)}}
+dialog h2{font-size:21px;margin-bottom:4px}
+.f{display:grid;gap:4px;margin-top:13px;font-weight:600;font-size:14.5px}
+.f>*{font-weight:400}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{background:#e6f1ea;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}.note.warn{background:#fdf0cf}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px);max-width:520px;margin:auto;background:var(--ink);color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;min-height:54px;z-index:9}
+#toast[hidden]{display:none}#toast span{flex:1}#toast button{border:0;background:#fff;color:var(--ink);border-radius:8px;min-height:40px;padding:0 14px;font-weight:700}
+.foot{margin-top:26px;font-size:13px;color:var(--mute);text-align:center}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo"></div><div class="brand"><b>The Green Thumb Butler</b><span id="date"></span><span id="ver"></span></div><button class="hbtn" id="bk" data-act="backup">Backup</button></div></header>
+<main class="wrap" id="view"></main>
+<nav aria-label="Pages"><div id="nav"></div></nav>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="file" hidden>
+<script>
+/* Care library. Guides are chosen by BOTANICAL name (species first, then genus), never by nickname.
+   sun: full (6 h+), part, indirect. ph: acid, neutral, alkaline. days: suggested first check interval. */
+const CARE = (() => {
+  const B = 'https://www.bunnings.com.au/', S = q => B + 'search/products?q=' + encodeURIComponent(q);
+  const PROD = {
+    indoorMix: ['Osmocote Indoor Plants Premium Potting Mix', B + 'scotts-osmocote-10l-indoor-plants-premium-potting-mix_p0164627'],
+    succMix: ['Osmocote Cacti & Succulent Premium Potting Mix', B + 'scotts-osmocote-25l-cacti-and-succulent-premium-potting-mix_p2961490'],
+    orchidMix: ['Osmocote Orchid Coarse Potting Mix', B + 'scotts-osmocote-10l-orchid-coarse-potting-mix_p0168581'],
+    citrusMix: ['Osmocote Citrus & Fruit Premium Potting Mix', B + 'scotts-osmocote-25l-citrus-and-fruit-premium-potting-mix_p2961638'],
+    vegMix: ['Osmocote Tomato, Vegetable & Herb Premium Potting Mix', B + 'scotts-osmocote-25l-tomato-vegetable-herb-premium-potting-mix_p2962103'],
+    acidMix: ['Osmocote Rose, Gardenia & Azalea Premium Potting Mix', B + 'scotts-osmocote-25l-rose-gardenia-and-azalea-premium-potting-mix_p2961491'],
+    nativeMix: ['Osmocote Native Premium Potting Mix', B + 'scotts-osmocote-25l-native-premium-potting-mix_p2961492'],
+    premMix: ['Osmocote Premium Potting Mix', B + 'scotts-osmocote-25l-premium-potting-mix_p2962139'],
+    perlite: ['Brunnings Perlite', B + 'brunnings-5l-perlite_p3010203'],
+    indoorFood: ['Yates Thrive Indoor Plants & Ferns Liquid Plant Food', B + 'yates-500ml-thrive-indoor-plants-and-ferns-liquid-plant-food_p0273523'],
+    orchidFood: ['Yates Thrive Orchid Liquid Plant Food', B + 'yates-500ml-thrive-orchid-liquid-plant-food_p2961896'],
+    citrusFood: ['Osmocote Citrus & Fruit Controlled Release Fertiliser', B + 'scotts-osmocote-500g-citrus-and-fruit-controlled-release-fertiliser-500g_p2961295'],
+    acidFood: ['Osmocote Roses, Gardenias, Azaleas & Camellias Fertiliser', B + 'scotts-osmocote-500g-roses-gardenias-azaleas-and-camellias-controlled-release-fertiliser_p2961298'],
+    fruitFood: ['Yates Thrive Flower & Fruit Soluble Plant Food', B + 'yates-1kg-thrive-flower-and-fruit-soluble-plant-food_p3021217'],
+    allFood: ['Yates Thrive All Purpose Liquid Plant Food', B + 'yates-500ml-thrive-all-purpose-liquid-plant-food_p2961784'],
+    succFood: ['Osmocote Cacti & Succulent Controlled Release Fertiliser', S('Osmocote cacti succulent fertiliser')],
+    nativeFood: ['Native plant fertiliser (low phosphorus)', S('native plant fertiliser')]
+  };
+  const A = 'https://www.abc.net.au/gardening/', SRC = {
+    light: ['ABC Gardening Australia: Light Up Indoors', A + 'how-to/light-up-indoors/102110534'],
+    water: ['ABC Gardening Australia: Water and Humidity', A + 'water-and-humidity/102686292'],
+    pot: ['ABC Gardening Australia: Potting-on Plants', A + 'how-to/potting-on-plants/13813302'],
+    succ: ['ABC Gardening Australia: Watering Succulents', A + 'how-to/watering-succulents/13146268'],
+    show: ['ABC Gardening Australia: Worthy Display', A + 'how-to/worthy-display/106525930'],
+    snake: ['ABC Gardening Australia: Snake Plants', A + 'how-to/snake-plants/104347544'],
+    zz: ['ABC Gardening Australia: Bringing the Outdoors In', A + 'how-to/bringing-the-outdoors-in/9436710'],
+    orchid: ['ABC Gardening Australia: Orchid Revival', A + 'how-to/orchid-revival/12096898'],
+    paph: ['ABC Gardening Australia: Paphiopedilum', A + 'plant-finder/paphiopedilum/9441890'],
+    paph2: ['Orchid Societies Council of Victoria', 'https://oscov.asn.au/articles/how-to-grow-paphiopedilums/'],
+    herbs: ['ABC Gardening Australia: Planting Winter Herbs', A + 'how-to/planting-winter-herbs/9436528'],
+    rosemary: ['ABC Gardening Australia: Rockery Renewal', A + 'how-to/rockery-renewal/106683542'],
+    chilli: ['ABC Gardening Australia: Easy Solanaceae', A + 'how-to/easy-solanaceae/104462956'],
+    chilliB: ['Bunnings: Chilli care guide', B + 'diy-advice/garden/planting-and-growing/growing-chilli-plant-care-guide'],
+    gardenia: ['ABC Gardening Australia: Gardenia FAQ', A + 'how-to/faqs-feeding-lawns-gardenia-watering-in-winter/9437806'],
+    citrus: ['ABC Gardening Australia: Citrus', A + 'plant-finder/citrus/9441782'],
+    lemon: ['ABC Gardening Australia: Lemonicious', A + 'lemonicious/102656362'],
+    meyer: ['Yates Australia: Meyer lemon', 'https://www.yates.com.au/garden-hub/meyer-lemon/'],
+    pep: ['ABC Gardening Australia: Peperomias', A + 'how-to/plant-profile-peperomias/105327900'],
+    pepB: ['Bunnings: Peperomias', B + 'diy-advice/garden/planting-and-growing/how-to-grow-and-propagate-peperomias'],
+    ivy: ['Bunnings: Devil’s ivy', B + 'diy-advice/garden/planting-and-growing/how-to-grow-and-propagate-devils-ivy'],
+    philo: ['Bunnings: Philodendrons', B + 'diy-advice/garden/planting-and-growing/growing-and-propagating-a-philodendron-plant'],
+    oreg: ['Bunnings: Oregano', B + 'diy-advice/garden/planting-and-growing/how-to-grow-oregano'],
+    oregA: ['ABC Gardening Australia: Thyme for Pizza', A + 'how-to/thyme-for-pizza/10291410'],
+    boug: ['Bunnings: Bougainvillea', B + 'diy-advice/garden/planting-and-growing/how-to-plant-grow-and-prune-bougainvillea'],
+    euc: ['Royal Botanic Gardens Victoria: Eucalyptus cinerea', 'https://hortflora.rbg.vic.gov.au/taxon/ad99bfd6-5340-11e7-b82b-005056b0018f'],
+    mix: ['Bunnings: Choosing potting mix', B + 'diy-advice/garden/landscaping/find-the-perfect-potting-mix-for-your-plants'],
+    potted: ['ABC Gardening Australia: Potted Produce', A + 'how-to/potted-produce/9431786']
+  };
+  // Shared soil / food text by plant group: [text, products, sources]
+  const SOIL = {
+    aroid: ['Loose, chunky and free-draining, yet able to hold some moisture. Start with a premium indoor mix and stir in perlite or fine orchid bark (roughly 1 part to 3) if it stays wet. Slightly acid to neutral suits it. Repot in spring when roots circle the pot, going up one size only.', ['indoorMix', 'perlite'], ['pot', 'mix']],
+    fern: ['Fine, humus-rich mix that stays evenly moist but never boggy. A drainage hole is essential, and a layer of coir helps hold moisture. Repot in early spring when the pot is packed with roots, keeping the crown at the same depth.', ['indoorMix'], ['pot', 'mix']],
+    succ: ['Gritty and very fast-draining, so water runs straight through. Use a cacti and succulent mix and add extra perlite or coarse sand if it still feels heavy. Choose a snug pot with a drainage hole; repot only every 2–3 years, and wait a few days before watering.', ['succMix', 'perlite'], ['succ', 'mix']],
+    phal: ['Not ordinary potting mix. Use a chunky, bark-based orchid mix that lets air reach the roots. Repot after flowering, about every 2 years or when the bark turns soft, and trim dead, hollow roots. A clear pot helps you see when roots turn silvery and need water.', ['orchidMix'], ['orchid']],
+    paph: ['Fine-to-medium orchid bark that holds a little more moisture than a moth-orchid mix, but still drains freely. Never use garden soil. Repot into fresh bark every 1–2 years, in a pot that only just fits the roots.', ['orchidMix', 'perlite'], ['paph', 'paph2']],
+    citrus: ['Rich, humus-filled and free-draining, slightly acid (about pH 6–6.5). In pots, use a citrus mix and a container of 40 cm or more for a mature dwarf tree. Mulch the top but keep it off the trunk. Refresh the mix every 2–3 years and keep the graft above soil level.', ['citrusMix'], ['citrus', 'lemon']],
+    veg: ['Fertile, organic and free-draining, slightly acid to neutral (about pH 6–7). In pots, use a premium vegetable mix in a container about 30 cm wide, with mulch on top to steady moisture in summer. Replace the mix each season rather than reusing tired soil.', ['vegMix'], ['chilliB', 'mix']],
+    medHerb: ['Lean, gritty and very free-draining, neutral to slightly alkaline. Rich, wet soil causes rot and weak flavour. Mix about 1 part perlite or coarse sand into 3 parts premium mix. Terracotta pots help it dry out. Refresh every 2 years.', ['vegMix', 'perlite'], ['oreg', 'mix']],
+    leafHerb: ['Fertile, moisture-holding but free-draining mix, close to neutral. Use a deep pot because of the long roots, and mulch lightly to keep them cool.', ['vegMix'], ['herbs', 'mix']],
+    acid: ['Acidic (about pH 5–6), rich in organic matter, moist but well drained. Use a mix made for gardenias and azaleas; avoid lime, mushroom compost and fresh concrete edges, which push pH up and yellow the leaves. Mulch, and keep the shallow roots undisturbed.', ['acidMix'], ['gardenia', 'mix']],
+    begonia: ['Light, airy and slightly acid, holding some moisture without going soggy. Add 1 part perlite to 3 parts indoor mix. Begonias like a snug pot, so repot in spring only when roots fill it.', ['indoorMix', 'perlite'], ['pot', 'mix']],
+    lush: ['Light, humus-rich and evenly moist, slightly acid to neutral, with sharp drainage. Add a handful of perlite to a premium indoor mix. Repot in spring when roots appear at the drainage holes.', ['indoorMix', 'perlite'], ['pot', 'mix']],
+    pep: ['Very open and free-draining; thick leaves store water and fine roots rot easily. Use an indoor mix with extra perlite. Keep it slightly root-bound in a small pot and repot every 2–3 years.', ['indoorMix', 'perlite'], ['pep', 'pepB']],
+    boug: ['Free-draining and only moderately fertile, slightly acid (about pH 5.5–6.5). It hates wet feet and flowers best when a little root-bound, so pot up rarely and handle the brittle roots gently.', ['premMix', 'perlite'], ['boug']],
+    native: ['Open and free-draining, slightly acid to neutral, and low in phosphorus. Use a native mix in pots; avoid general mixes with high-phosphorus fertiliser. Pot on before roots coil, as natives resent root disturbance.', ['nativeMix'], ['euc', 'mix']],
+    gen: ['Good-quality, free-draining premium mix with plenty of organic matter, close to neutral. Look for the red-tick Australian Standard on the bag. Repot in spring when roots fill the pot.', ['premMix'], ['mix', 'pot']]
+  };
+  const FOOD = {
+    indoor: ['Balanced liquid indoor plant food about monthly from spring to early autumn, at label strength or weaker. Stop in winter. Fresh mix already holds several months of food.', ['indoorFood']],
+    light: ['A light feeder. Weak liquid indoor food once or twice through spring and summer is plenty. None in winter.', ['indoorFood']],
+    succ: ['Very light feeder. One small dose of cacti and succulent food in spring is enough. None in winter.', ['succFood']],
+    none: ['Little or no feeding. It comes from poor soils, and extra fertiliser, especially potassium, can harm it. Fresh mix every few years does the job.', []],
+    orchid: ['Weak orchid food every 2–3 weeks while leaves and roots are growing, onto damp bark. Ease off in winter and flush with plain water monthly.', ['orchidFood']],
+    citrus: ['Hungry feeder. Apply citrus food in late winter, then again in summer at the pack rate, and water in well. Yellow leaves with green veins can point to low iron or magnesium.', ['citrusFood']],
+    chilli: ['Go easy on nitrogen or you get leaves, not fruit. Once flowers appear, use a flower-and-fruit food about every 2 weeks at label strength. New mix already feeds for the first months.', ['fruitFood']],
+    medHerb: ['Needs almost none; too much food weakens flavour. At most, a light all-purpose liquid feed in spring for plants that have been in the same pot over a year.', ['allFood']],
+    leafHerb: ['All-purpose liquid feed at label strength every 2–4 weeks while you are picking leaves.', ['allFood']],
+    acid: ['Controlled-release food for gardenias and azaleas in early spring and again in summer. Yellow leaves in winter are often just cold roots, so wait for warmth before feeding more.', ['acidFood']],
+    bloom: ['Feed in spring with a flower-and-fruit food low in nitrogen and higher in potassium. Overfeeding gives leaves instead of colour.', ['fruitFood']],
+    native: ['Use only low-phosphorus native fertiliser, once in spring. Avoid general plant food.', ['nativeFood']],
+    gen: ['All-purpose plant food through spring and summer at the label rate. Rest in winter.', ['allFood']]
+  };
+  const G = {};
+  const add = (names, sun, ph, days, soil, food, sunText, prune, srcs = [], label) => {
+    names.split('|').forEach(n => { G[norm(n)] = { key: label || n, sun, ph, days, soil, food, sunText, prune, srcs }; });
+  };
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/×/g, ' x ').replace(/[‘’'"“”().,]/g, ' ').replace(/\s+/g, ' ').replace(/ (x|subsp|ssp|var|cv|hybrid|cultivar|spp?) (?=\S)/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  const VINE = 'Snip long or bare vines just above a leaf node in spring; pinch tips for a bushier plant. Cuttings root in water.';
+  // --- Indoor foliage
+  add('Begonia maculata|Begonia', 'indirect', 'acid', 5, 'begonia', 'indoor', 'Bright filtered light, such as beside a window with a sheer curtain. Hot direct sun scorches the leaves.', 'In late spring cut over-long canes back to 2–3 buds. Pinch new tips to keep it bushy and remove spotted leaves promptly.', ['light']);
+  add("Philodendron 'Birkin'|Philodendron", 'indirect', 'acid', 7, 'aroid', 'indoor', 'Bright filtered light keeps the variegation strong. Avoid hot afternoon sun through glass.', 'No regular pruning. Remove yellow lower leaves, and cut off any all-green or all-white shoots.', ['philo', 'light']);
+  add("Philodendron hederaceum|Philodendron hederaceum 'Brasil'", 'indirect', 'acid', 7, 'aroid', 'indoor', 'Medium to bright filtered light. It survives low light but grows leggy and loses its colour.', VINE, ['philo', 'light']);
+  add('Epipremnum aureum|Epipremnum', 'indirect', 'neutral', 7, 'aroid', 'indoor', 'Bright indirect light gives the best variegation; it copes with less. Keep out of direct summer sun.', VINE, ['ivy', 'light']);
+  add('Monstera deliciosa|Monstera', 'indirect', 'neutral', 7, 'aroid', 'indoor', 'Bright indirect light, which also encourages splits in the leaves. Gentle morning sun is fine; harsh afternoon sun burns.', 'Trim in spring: remove old or yellow leaves and shorten long stems above a node. Wipe dust off leaves and tie to a stake.', ['light', 'water']);
+  add('Peperomia caperata|Peperomia argyreia|Peperomia argyraea|Peperomia', 'indirect', 'neutral', 8, 'pep', 'light', 'Bright indirect light in a warm spot. Direct sun bleaches leaves; deep shade dulls the pattern.', 'Remove browning leaves and finished flower spikes. Pinch trailing types to thicken them up.', ['pep', 'pepB']);
+  add('Pilea involucrata|Pilea', 'indirect', 'neutral', 6, 'lush', 'light', 'Bright filtered light with some humidity. Keep away from direct sun and cold draughts.', 'Pinch growing tips often for a compact, bushy plant. Restart leggy plants from tip cuttings.', ['light', 'water']);
+  add('Hypoestes phyllostachya|Hypoestes', 'indirect', 'neutral', 3, 'lush', 'light', 'Bright filtered light keeps the spots vivid. Too dark and it fades and stretches; too much sun curls the leaves.', 'Pinch tips every few weeks. Snip off flower spikes, since the plant declines after flowering.', ['light']);
+  add('Goeppertia insignis|Goeppertia|Calathea|Maranta|Stromanthe|Ctenanthe', 'indirect', 'acid', 4, 'lush', 'light', 'Medium to bright filtered light, never direct sun, which fades and curls the leaves. Enjoys humidity.', 'No shaping needed. Cut brown or tired leaves off at the base. Crispy edges usually mean dry air or salty tap water.', ['light', 'water']);
+  add('Spathiphyllum wallisii|Spathiphyllum', 'indirect', 'acid', 5, 'lush', 'indoor', 'Medium to bright indirect light. It lives in shade but flowers far less there.', 'Cut spent flower stems and yellow leaves off at the base. No pinching needed.', ['light', 'water']);
+  add('Dracaena trifasciata|Sansevieria', 'indirect', 'neutral', 14, 'succ', 'light', 'Bright indirect light is best and some gentle sun is fine. Tolerates low light, but then needs even less water.', 'Only remove damaged or yellow leaves at soil level. Cut leaf tips never regrow.', ['snake']);
+  add('Zamioculcas zamiifolia|Zamioculcas', 'indirect', 'neutral', 18, 'aroid', 'light', 'Bright indirect light for new growth; tolerates dim rooms. Direct sun scorches the glossy leaves.', 'No pruning needed. Cut old yellow stems off at the base. Wear gloves, as the sap can irritate.', ['zz', 'light']);
+  add('Adiantum aethiopicum|Adiantum', 'indirect', 'neutral', 2, 'fern', 'light', 'Bright shade or filtered light. Keep well away from direct sun, heaters and air conditioning.', 'Snip brown fronds at the base. If it dries out completely, cut it all back and keep moist; new fronds usually return.', ['water', 'light']);
+  add('Adiantum capillus-veneris', 'indirect', 'alkaline', 2, 'fern', 'light', 'Bright shade or filtered light. Keep well away from direct sun, heaters and air conditioning.', 'Snip brown fronds at the base in late winter, before new growth.', ['water', 'light']);
+  add('Nephrolepis|Asplenium|Platycerium|Davallia', 'indirect', 'acid', 4, 'fern', 'light', 'Bright shade or filtered light with humidity. Direct sun burns the fronds.', 'Remove old brown fronds at the base. On staghorns, leave the brown shield fronds in place.', ['water', 'light']);
+  add('Dracaena|Chlorophytum|Aspidistra|Aglaonema|Dieffenbachia|Syngonium|Schefflera', 'indirect', 'neutral', 7, 'aroid', 'indoor', 'Bright to medium indirect light. Shield from hot afternoon sun.', 'Remove yellow or damaged leaves. Shorten leggy stems above a node in spring.', ['light', 'water']);
+  add('Ficus', 'indirect', 'neutral', 7, 'aroid', 'indoor', 'Very bright indirect light with some gentle morning sun. Dislikes being moved around.', 'Prune in spring to shape. Pinch the top to encourage branching; wear gloves for the milky sap.', ['light', 'water']);
+  add('Alocasia|Colocasia|Caladium|Anthurium', 'indirect', 'acid', 5, 'aroid', 'indoor', 'Bright filtered light with warmth and humidity. Direct sun scorches the leaves.', 'Remove yellow leaves and old flowers at the base. No pinching.', ['light', 'water']);
+  add('Hoya', 'indirect', 'neutral', 10, 'pep', 'light', 'Bright indirect light with some morning sun helps it flower.', 'Leave the old flower spurs, as they bloom again. Only trim bare or tangled vines.', ['light', 'water']);
+  add('Tradescantia', 'indirect', 'neutral', 6, 'lush', 'indoor', 'Bright indirect light keeps the colour strong.', 'Pinch tips often and restart leggy plants from cuttings.', ['light']);
+  add('Strelitzia', 'full', 'neutral', 7, 'gen', 'gen', 'Full sun outdoors for flowers, or the brightest window indoors.', 'Remove dead leaves and spent flower stems at the base.', ['mix']);
+  // --- Succulents
+  add('Sedum morganianum|Sedum', 'part', 'neutral', 12, 'succ', 'succ', 'Very bright light with gentle morning sun. Shade from harsh afternoon sun, which scorches the stems.', 'No pruning needed. Trim bare stems and root the pieces; handle gently, as leaves drop at a touch.', ['succ']);
+  add('Curio rowleyanus|Curio herreanus|Curio|Senecio herreanus|Senecio rowleyanus', 'indirect', 'neutral', 12, 'succ', 'succ', 'Bright indirect light with a little gentle morning sun. Hot afternoon sun shrivels the beads.', 'Trim thin or bare strands and lay the cuttings on top of the mix to thicken the pot.', ['show', 'succ']);
+  add('Haworthia cymbiformis|Haworthia|Haworthiopsis|Gasteria', 'indirect', 'neutral', 12, 'succ', 'succ', 'Bright filtered light. Strong direct sun turns the leaves red-brown.', 'No pruning. Pull away dry lower leaves and cut off old flower stems.', ['show', 'succ']);
+  add('Cheiridopsis pillansii|Cheiridopsis|Lithops|Conophytum', 'full', 'neutral', 14, 'succ', 'none', 'As much sun as possible, 6 hours or a very bright window. Shade lightly in extreme heat.', 'No pruning. Leave the dry old leaf sheaths, as they protect the new pair. Grows in the cool months; keep almost dry in summer.', ['succ']);
+  add('Delosperma lehmannii|Delosperma', 'full', 'neutral', 12, 'succ', 'succ', 'Full sun, 6 hours or more, for compact growth and flowers.', 'Trim lightly after flowering to keep it tidy and dense.', ['succ']);
+  add('Echeveria|Crassula|Aloe|Sempervivum|Kalanchoe|Graptopetalum|Euphorbia|Agave', 'full', 'neutral', 12, 'succ', 'succ', 'Plenty of sun, ideally 6 hours. Introduce to summer sun gradually to avoid scorch.', 'Remove dead lower leaves and spent flower stems. Behead leggy rosettes and re-root the tops.', ['succ']);
+  add('Mammillaria|Opuntia|Echinopsis|Gymnocalycium|Cereus', 'full', 'neutral', 14, 'succ', 'succ', 'Full sun or the brightest window you have.', 'No pruning. Remove dead pads or offsets with tongs.', ['succ']);
+  add('Schlumbergera|Rhipsalis|Epiphyllum', 'indirect', 'acid', 7, 'pep', 'light', 'Bright filtered light; morning sun is fine.', 'Twist off a few end segments after flowering to encourage branching.', ['succ']);
+  // --- Orchids
+  add('Phalaenopsis', 'indirect', 'acid', 7, 'phal', 'orchid', 'Bright filtered light, such as an east window. Leaves should be mid-green; direct summer sun burns them.', 'After flowering, cut a green spike just above a node for a chance of more blooms, or remove it if brown. No pinching.', ['orchid']);
+  add('Paphiopedilum', 'indirect', 'neutral', 4, 'paph', 'orchid', 'Low to medium filtered light, less than a moth orchid. No direct afternoon sun.', 'Cut the finished flower stem at the base; each growth flowers once. Remove dead leaves only.', ['paph', 'paph2']);
+  add('Cymbidium|Dendrobium|Oncidium|Cattleya', 'part', 'acid', 5, 'phal', 'orchid', 'Bright light with morning sun; shade from midday on. Cymbidiums need a bright spot to flower.', 'Cut finished flower spikes at the base. Keep old canes on Dendrobiums, as they can flower again.', ['orchid']);
+  // --- Citrus, fruit
+  const CIT = 'Remove dead, crossing or weak branches and any shoots from below the graft. Shape lightly after harvest; avoid heavy cuts in frost or extreme heat.';
+  add('Citrus microcarpa|Citrus', 'full', 'neutral', 4, 'citrus', 'citrus', 'Full sun, at least 6 hours, in a warm spot sheltered from wind.', CIT, ['citrus', 'potted'], 'Citrus × microcarpa');
+  add('Citrus limon', 'full', 'neutral', 5, 'citrus', 'citrus', 'Full sun, at least 6 hours. Less sun means fewer lemons. Shelter from cold, strong wind.', CIT, ['citrus', 'lemon']);
+  add("Citrus limon 'Meyer'|Citrus meyeri", 'full', 'neutral', 5, 'citrus', 'citrus', 'Full sun, at least 6 hours, in a warm sheltered spot. Copes with cold better than other lemons.', CIT, ['meyer', 'lemon'], "Citrus × limon 'Meyer'");
+  add('Fragaria', 'full', 'acid', 3, 'veg', 'chilli', 'Full sun, 6 hours or more, for sweet fruit.', 'Remove runners and old leaves so energy goes into fruit.', ['potted']);
+  add('Vaccinium', 'full', 'acid', 3, 'acid', 'acid', 'Full sun to light afternoon shade in hot summers.', 'In winter remove the oldest woody canes; keep strong young ones.', ['mix']);
+  add('Olea europaea|Olea|Ficus carica|Punica', 'full', 'neutral', 7, 'citrus', 'citrus', 'Full sun, 6 hours or more.', 'Thin crowded branches in late winter and remove suckers.', ['mix']);
+  // --- Chillies, vegetables
+  add('Capsicum annuum', 'full', 'neutral', 3, 'veg', 'chilli', 'Full sun, 6–8 hours, with shelter from wind. In extreme heat, some afternoon shade protects the fruit.', 'Pinch the tip when about 20 cm tall for a bushier plant. Pick often. To overwinter, cut back to 10–15 cm and protect from frost.', ['chilli', 'chilliB', 'potted']);
+  add('Capsicum chinense|Capsicum', 'full', 'neutral', 3, 'veg', 'chilli', 'Full sun, 6–8 hours, and the warmest spot you have. Super-hots need a long, hot season.', 'Pinch young tips once for bushiness, then only remove damaged growth. To overwinter, cut back to 10–15 cm and shelter from frost.', ['chilli', 'chilliB', 'potted']);
+  add('Solanum lycopersicum|Solanum melongena|Solanum|Cucumis|Cucurbita|Phaseolus', 'full', 'neutral', 3, 'veg', 'chilli', 'Full sun, 6–8 hours a day.', 'Pinch out side shoots on tall tomatoes; remove lower yellow leaves. Bush types need little pruning.', ['potted', 'chilli']);
+  add('Lactuca|Spinacia|Beta|Brassica|Eruca', 'part', 'neutral', 3, 'veg', 'leafHerb', 'Sun in the cool months; afternoon shade in summer to stop bolting.', 'Pick outer leaves regularly.', ['potted']);
+  // --- Herbs
+  add('Coriandrum sativum', 'part', 'neutral', 3, 'leafHerb', 'leafHerb', 'Morning sun with afternoon shade. Heat makes it bolt to seed, so autumn to spring is easiest in Melbourne.', 'Pick outer stems often and remove flower stems. Sow a little every few weeks.', ['herbs']);
+  add('Petroselinum crispum|Petroselinum', 'part', 'neutral', 3, 'leafHerb', 'leafHerb', 'Full sun to part shade; afternoon shade helps in summer.', 'Cut outer stems at the base and pick often. Remove flower stems to extend the harvest.', ['herbs']);
+  add('Mentha piperita|Mentha', 'part', 'neutral', 3, 'leafHerb', 'leafHerb', 'Part shade or morning sun. Full sun is fine if it never dries out.', 'Pinch tips often, and cut back hard after flowering for fresh growth. Keep it in a pot, as it spreads.', ['herbs']);
+  add('Ocimum basilicum|Ocimum', 'full', 'neutral', 3, 'leafHerb', 'leafHerb', 'Full sun, 6 hours, with warmth.', 'Pinch tips above a leaf pair weekly and remove flowers.', ['potted']);
+  add('Salvia rosmarinus|Rosmarinus', 'full', 'alkaline', 7, 'medHerb', 'medHerb', 'Full sun, at least 6 hours, with good air flow.', 'Trim lightly after flowering, staying in leafy growth. Bare old wood may not resprout.', ['rosemary']);
+  add('Origanum vulgare|Origanum', 'full', 'alkaline', 6, 'medHerb', 'medHerb', 'Full sun, 6 hours or more, for the strongest flavour. Tolerates part shade.', 'Harvest often, cutting above a leaf node. Cut back by about half after flowering.', ['oreg', 'oregA']);
+  add('Thymus vulgaris|Thymus', 'full', 'alkaline', 6, 'medHerb', 'medHerb', 'Full sun, 6 hours or more.', 'Trim by about a third after flowering, but never into bare wood. Picking counts as pruning.', ['oregA']);
+  add('Lavandula', 'full', 'alkaline', 7, 'medHerb', 'medHerb', 'Full sun, 6 hours or more, with good air flow.', 'Trim by a third after flowering, staying in green growth.', ['rosemary']);
+  add('Salvia', 'full', 'neutral', 6, 'medHerb', 'medHerb', 'Full sun, 6 hours or more.', 'Cut back after flowering; tip-prune to keep it bushy.', ['rosemary']);
+  // --- Shrubs, flowers, natives
+  add('Gardenia jasminoides|Gardenia', 'part', 'acid', 4, 'acid', 'acid', 'Morning sun with afternoon shade outdoors, or a very bright window with gentle sun indoors. Needs good light to set buds.', 'Remove spent flowers. Prune lightly straight after the main flush; later cuts remove next season’s buds.', ['gardenia']);
+  add('Camellia|Rhododendron|Hydrangea|Magnolia', 'part', 'acid', 4, 'acid', 'acid', 'Morning sun or dappled light; protect from hot afternoon sun.', 'Prune straight after flowering. Remove dead wood any time.', ['mix']);
+  add('Bougainvillea spectabilis|Bougainvillea glabra|Bougainvillea', 'full', 'acid', 8, 'boug', 'bloom', 'Full sun, 6 hours or more. Less sun means leaves instead of coloured bracts.', 'Prune after each flush of colour and tip-prune long shoots. Tie to a support; wear thick gloves for the thorns.', ['boug']);
+  add('Eucalyptus cinerea|Eucalyptus|Corymbia', 'full', 'neutral', 8, 'native', 'native', 'Full sun, 6 hours or more.', 'To keep the round silver juvenile leaves, cut back in late winter or early spring. Pinch tips on young plants to branch.', ['euc']);
+  add('Grevillea|Banksia|Callistemon|Correa|Westringia|Acacia|Leptospermum|Anigozanthos', 'full', 'acid', 7, 'native', 'native', 'Full sun, 6 hours or more, with good air flow.', 'Tip-prune after flowering; avoid cutting into bare old wood.', ['mix']);
+  add('Rosa', 'full', 'neutral', 4, 'acid', 'acid', 'Full sun, 6 hours or more, with good air flow.', 'Main prune in winter (July in Melbourne). Deadhead through summer.', ['mix']);
+  add('Pelargonium|Petunia|Tagetes|Dahlia|Hibiscus|Jasminum|Trachelospermum', 'full', 'neutral', 5, 'gen', 'bloom', 'Full sun, 6 hours or more, for the most flowers.', 'Remove spent blooms and pinch tips for bushiness.', ['mix']);
+
+  const keys = Object.keys(G).sort((a, b) => b.length - a.length);
+  function find(botanical) {
+    const n = norm(botanical); if (!n) return null;
+    let k = keys.find(k => n === k || n.startsWith(k + ' '));
+    let level = 'species';
+    if (!k) { k = keys.find(k => k === n.split(' ')[0]); }
+    if (!k) return null;
+    if (!k.includes(' ')) level = 'genus';
+    const g = G[k], soil = SOIL[g.soil], food = FOOD[g.food];
+    const srcs = [...new Set([...g.srcs, ...soil[2]])].map(s => SRC[s]);
+    return { level, genus: n.split(' ')[0], sun: g.sun, ph: g.ph, days: g.days, sunText: g.sunText, prune: g.prune,
+      food: food[0], foodProducts: food[1].map(p => PROD[p]), soil: soil[0], soilProducts: soil[1].map(p => PROD[p]), sources: srcs };
+  }
+  const names = [...new Set(Object.values(G).map(g => g.key))].sort();
+  return { find, names, norm };
+})();
+
+</script>
+<script>
+const VERSION = '1.0.0', DAY = 864e5;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const str = (v, n = 20000) => typeof v === 'string' ? v.slice(0, n) : v == null ? '' : String(v).slice(0, n);
+
+/* ---------- Icons ---------- */
+const svg = (b, v = 24) => `<svg viewBox="0 0 ${v} ${v}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const rays = '<path stroke="#c77700" d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>';
+const LOGO = '<svg viewBox="0 0 100 62" aria-hidden="true"><path fill="#7fd09b" d="M45 31C36 8 16 3 3 7c-1 15 1 34 3 48 14 2 32-3 39-24Z"/><path fill="#7fd09b" d="M55 31C64 8 84 3 97 7c1 15-1 34-3 48-14 2-32-3-39-24Z"/><path fill="none" stroke="#173f2d" stroke-width="2.4" stroke-linecap="round" d="M43 31 12 24M43 31 13 43M29 28l-9-12M29 36l-6 13M57 31l31-7M57 31l30 12M71 28l9-12M71 36l6 13"/><rect x="41" y="20" width="18" height="22" rx="7" fill="#f7cf52"/></svg>';
+const I = {
+  full: svg(rays + '<circle cx="12" cy="12" r="5" fill="#ffb81f" stroke="#c77700"/>'),
+  part: svg(rays + '<circle cx="12" cy="12" r="5" fill="#fff" stroke="#c77700"/><path d="M12 7a5 5 0 0 0 0 10Z" fill="#ffb81f" stroke="none"/>'),
+  indirect: svg('<path stroke="#c77700" d="M9 2.2v1.6M2.4 9H4M4.3 4.3l1.2 1.2M13.7 4.3l-1.2 1.2"/><circle cx="9" cy="9" r="3.6" fill="#ffe2a0" stroke="#c77700"/><path d="M8.5 20h8.7a3.8 3.8 0 0 0 .4-7.6 5.3 5.3 0 0 0-10-.4A4 4 0 0 0 8.5 20Z" fill="#fff" stroke="#5a7a8c"/>'),
+  acid: ph('#e2583e', 'A'), neutral: ph('#3f9a56', 'N'), alkaline: ph('#5a62c4', 'B'),
+  water: svg('<path d="M12 3s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z" fill="#8fc7f2" stroke="#22638f"/>'),
+  repot: svg('<path d="M5 12h14l-1.7 9H6.7Z" fill="#e6a07c" stroke="#8d4a28"/><path d="M12 12V5M12 8C9 8 7.5 6 7.5 3.5 10.5 3.5 12 5 12 8Zm0-1c0-2.5 1.5-4 4.5-4 0 2.5-1.5 4-4.5 4Z" stroke="#2c7a4b"/>'),
+  prune: svg('<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M7.8 15.5 17 3M16.2 15.5 7 3"/>'),
+  feed: svg('<path d="M7 8h10l1.5 13h-13ZM8.5 8V4h7v4" fill="#dcefd9"/><path d="M12 18v-5M12 15c-2 0-3-1-3-2.5M12 14.5c2 0 3-1 3-2.5"/>'),
+  supplement: svg('<path d="M9 3h6M10 3v6L4.8 18.5A1.7 1.7 0 0 0 6.3 21h11.4a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9" />'),
+  treat: svg('<path d="M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.5-1.5 7.5-4.5 7.5-9V6Z" fill="#fdeec2"/><path d="M12 8.5v7M8.5 12h7"/>'),
+  soil: svg('<path d="M3 13h18l-2 8H5Z" fill="#b98a66" stroke="#6b4327"/><path d="M12 13V7M12 9c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Z" stroke="#2c7a4b"/>'),
+  plant: svg('<path d="M12 21v-9M12 14c-5 0-8-3-8-8 5 0 8 3 8 8ZM12 12c0-4 2.5-7 8-7 0 5-3 7-8 7Z"/>'),
+  project: svg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10l1.5 1.5 2.5-3M8.5 16l1.5 1.5 2.5-3M15 10.5h1M15 16.5h1"/>'),
+  diary: svg('<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 3v18"/><path d="M13.5 13.5c-3-1.5-3-5 0-6 3 1 3 4.5 0 6Zm0 0V17"/>'),
+  drop: svg('<path d="M12 3s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z"/>')
+};
+function ph(c, l) { return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2.2 12H5.2Z" fill="${c}"/><rect x="2" y="5" width="20" height="5" rx="1.5" fill="${c}"/><text x="12" y="19" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui">${l}</text></svg>`; }
+
+const SUN = { full: 'Full sun, 6+ hours', part: 'Partial shade', indirect: 'Indirect sunlight' };
+const PH = { acid: 'Acid-loving soil', neutral: 'Neutral soil', alkaline: 'Alkaline soil' };
+const ACTS = { water: ['Watered', 'water'], repot: ['Repotted', 'repot'], prune: ['Pruned', 'prune'], feed: ['Fed', 'feed'], supplement: ['Supplement', 'supplement'], treat: ['Treated', 'treat'] };
+const EV = { flower: 'Flowered', fruit: 'Started fruiting', sick: 'Got sick', pest: 'Got pests', other: 'Other' };
+const EVT = { flower: 'Flowering', fruit: 'Fruiting', sick: 'Sick', pest: 'Pests', other: 'Note' };
+const PST = { ongoing: 'Ongoing', future: 'Future', done: 'Finished' };
+const band = d => d <= 3 ? 'b3' : d <= 6 ? 'b6' : d <= 10 ? 'b10' : 'b11';
+
+/* ---------- Dates (local calendar days) ---------- */
+const mid = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+const addDays = (d, n) => { const x = mid(d); x.setDate(x.getDate() + n); return x; };
+const diff = (a, b) => Math.round((mid(a) - mid(b)) / DAY);
+const iso = d => { d = new Date(d); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fromInput = v => { if (v === iso(new Date())) return new Date().toISOString(); const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d, 12).toISOString(); };
+const fmt = d => new Date(d).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const ago = d => { const n = diff(new Date(), d); return n === 0 ? 'today' : n === 1 ? 'yesterday' : n > 0 ? `${n} days ago` : n === -1 ? 'tomorrow' : `in ${-n} days`; };
+const okDate = d => { const t = new Date(d); return d && !isNaN(t) ? t.toISOString() : null; };
+
+/* ---------- State and storage ---------- */
+let S = { plants: [], projects: [], lastBackup: null, rev: 0 };
+const thumbs = {}; let dbp = null, memory = false; const memPhotos = {};
+function db() {
+  return dbp ||= new Promise((res, rej) => {
+    const r = indexedDB.open('green-thumb-butler', 1);
+    r.onupgradeneeded = () => ['state', 'photos', 'thumbs'].forEach(s => r.result.createObjectStore(s));
+    r.onsuccess = () => { r.result.onclose = () => dbp = null; res(r.result); };
+    r.onerror = () => rej(r.error);
+  }).catch(e => { dbp = null; throw e; });
+}
+async function tx(stores, mode, fn) {
+  const d = await db();
+  return new Promise((res, rej) => { const t = d.transaction(stores, mode); let out; const q = fn(t); if (q) q.onsuccess = () => out = q.result; t.oncomplete = () => res(out); t.onerror = t.onabort = () => rej(t.error || new Error('Storage error')); });
+}
+const allOf = async store => { const [k, v] = await Promise.all([tx([store], 'readonly', t => t.objectStore(store).getAllKeys()), tx([store], 'readonly', t => t.objectStore(store).getAll())]); return k.map((x, i) => [x, v[i]]); };
+let queue = Promise.resolve();
+function save() {
+  S.rev++; if (memory) return Promise.resolve();
+  const snap = JSON.parse(JSON.stringify(S));
+  return queue = queue.catch(() => { }).then(() => tx(['state'], 'readwrite', t => { t.objectStore('state').put(snap, 'main'); }))
+    .catch(e => { toast('Could not save. Your phone may be out of space. Save a backup now.'); console.error(e); });
+}
+const setThumb = (id, blob) => { if (thumbs[id]) URL.revokeObjectURL(thumbs[id]); if (blob) thumbs[id] = URL.createObjectURL(blob); else delete thumbs[id]; };
+async function getPhoto(id) { return memory ? memPhotos[id] : tx(['photos'], 'readonly', t => t.objectStore('photos').get(id)); }
+async function putPhoto(id, blob, thumb) {
+  if (memory) blob ? memPhotos[id] = blob : delete memPhotos[id];
+  else await tx(['photos', 'thumbs'], 'readwrite', t => { if (blob) { t.objectStore('photos').put(blob, id); t.objectStore('thumbs').put(thumb, id); } else { t.objectStore('photos').delete(id); t.objectStore('thumbs').delete(id); } });
+  setThumb(id, thumb);
+}
+async function resize(blob, max, q) {
+  const url = URL.createObjectURL(blob), im = new Image();
+  try {
+    im.src = url; await im.decode();
+    const k = Math.min(1, max / Math.min(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    const out = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); c.width = c.height = 0;
+    if (!out) throw new Error('Photo could not be read'); return out;
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- Plant logic ---------- */
+const plant = id => S.plants.find(p => p.id === id);
+const last = (p, k) => p.log.filter(l => l.k === k).reduce((a, l) => !a || l.d > a.d ? l : a, null);
+function due(p) {
+  const w = last(p, 'water');
+  if (p.checked && (!w || p.checked.at > w.d)) return mid(p.checked.until);
+  return w ? addDays(w.d, p.interval) : mid(new Date());
+}
+const late = p => diff(new Date(), due(p));
+const byName = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true });
+const active = p => [...new Set(p.events.filter(e => !e.end && e.k !== 'other').map(e => e.k))];
+function cleanPlant(p) {
+  const g = CARE.find(p.botanical), n = Math.round(Number(p.interval));
+  const list = (a, keys) => (Array.isArray(a) ? a : []).filter(l => l && keys[l.k] && okDate(l.d)).map(l => ({ id: str(l.id, 60) || uid(), k: l.k, d: okDate(l.d), n: str(l.n), ...(l.end && okDate(l.end) ? { end: okDate(l.end) } : {}) }));
+  return {
+    id: str(p.id, 80) || uid(), name: str(p.name, 200) || str(p.botanical, 200) || 'Unnamed plant', botanical: str(p.botanical, 200), common: str(p.common, 400),
+    location: p.location === 'Outdoor' ? 'Outdoor' : 'Indoor', sun: SUN[p.sun] ? p.sun : g?.sun || 'indirect', ph: PH[p.ph] ? p.ph : g?.ph || 'neutral',
+    interval: n >= 1 && n <= 120 ? n : g?.days || 7, log: list(p.log, ACTS), events: list(p.events, EV), notes: str(p.notes),
+    checked: p.checked && okDate(p.checked.at) && okDate(p.checked.until) ? { at: okDate(p.checked.at), until: okDate(p.checked.until) } : null,
+    origin: str(p.origin, 400), guide: Object.fromEntries(['sunText', 'prune', 'food', 'soil'].filter(k => p.guide && p.guide[k]).map(k => [k, str(p.guide[k])]))
+  };
+}
+const cleanProject = p => ({ id: str(p.id, 80) || uid(), title: str(p.title, 200) || 'Untitled project', status: PST[p.status] ? p.status : 'future', date: /^\d{4}-\d\d-\d\d$/.test(p.date) ? p.date : '', notes: str(p.notes), plantId: str(p.plantId, 80), mats: (Array.isArray(p.mats) ? p.mats : []).map(m => ({ id: str(m.id, 60) || uid(), t: str(m.t, 300), ok: !!m.ok })).filter(m => m.t) });
+
+/* ---------- Views ---------- */
+let F = { when: 'due', where: 'all', q: '' }, proj = 'ongoing', route = ['today'], heroUrl = null, scrolls = {};
+const seg = (name, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-act="seg" data-n="${name}" data-v="${v}" aria-pressed="${v === cur}">${l}</button>`).join('')}</div>`;
+const img = (p, cls = 'ph') => thumbs[p.id] ? `<img src="${thumbs[p.id]}" alt="" loading="lazy">` : cls === 'ph' ? `<span class="ph" style="display:grid;place-items:center;padding:10px">${I.plant}</span>` : I.plant;
+const inWhere = p => F.where === 'all' || p.location.toLowerCase() === F.where;
+const whereSeg = () => seg('where', [['all', 'All'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor']], F.where);
+const dueCount = () => S.plants.filter(p => late(p) >= 0).length;
+const intervalText = d => d === 1 ? 'Daily' : `${d} days`;
+
+function tile(p) {
+  const n = late(p), w = last(p, 'water');
+  const when = n > 0 ? `<span class="late">${n} day${n > 1 ? 's' : ''} late</span>` : n === 0 ? '<span>Today</span>' : `<span>${n === -1 ? 'Tomorrow' : `In ${-n} days`}</span>`;
+  return `<article class="tile ${band(p.interval)}"><button class="open" data-act="open" data-id="${esc(p.id)}" aria-label="Open care guide for ${esc(p.name)}">
+  <span class="band"><span>${intervalText(p.interval)}</span>${when}</span>
+  <span class="who">${img(p)}<span><span class="nm">${esc(p.name)}</span><span class="bot">${esc(p.botanical)}</span></span></span>
+  <span class="needs"><span>${I[p.sun]}${SUN[p.sun]}</span><span>${I[p.ph]}${PH[p.ph]}</span><span>${I.drop}${w ? 'Watered ' + ago(w.d) : 'No watering yet'}</span></span></button>
+  <div class="do"><button class="btn go" data-act="water" data-id="${esc(p.id)}">Watered</button><button class="btn" data-act="notyet" data-id="${esc(p.id)}" aria-label="${esc(p.name)} is still moist, check later">Not yet</button></div></article>`;
+}
+function vToday() {
+  const h = new Date().getHours(), hi = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening', c = dueCount();
+  if (!S.plants.length) return `<h1 class="title">${hi}.</h1>` + welcome();
+  const rows = S.plants.filter(inWhere), dueR = rows.filter(p => late(p) >= 0), next = rows.filter(p => late(p) < 0);
+  const list = (F.when === 'due' ? dueR : next).sort((a, b) => late(b) - late(a) || byName(a, b));
+  return `<h1 class="title">${hi}. ${c ? `${c} plant${c > 1 ? 's need' : ' needs'} a water check.` : 'Every plant is attended to.'}</h1>
+  <p class="sub">Feel the soil first. If it is still moist, choose Not yet.</p>
+  ${seg('when', [['due', `Check now (${dueR.length})`], ['next', `Coming up (${next.length})`]], F.when)}${whereSeg()}
+  <details class="key"><summary>What the colours and icons mean</summary><ul>
+  <li><i class="sw" style="background:var(--d3)"></i>Up to 3 days</li><li>${I.full}Full sun, 6+ hours</li><li><i class="sw" style="background:var(--d6)"></i>4–6 days</li><li>${I.part}Partial shade</li>
+  <li><i class="sw" style="background:var(--d10)"></i>7–10 days</li><li>${I.indirect}Indirect sunlight</li><li><i class="sw" style="background:var(--d11)"></i>11 days or more</li><li>${I.acid}Acid-loving</li><li>${I.neutral}Neutral soil</li><li>${I.alkaline}Alkaline soil</li></ul></details>
+  ${list.length ? `<div class="tiles">${list.map(tile).join('')}</div>` : `<div class="empty">${LOGO}<h3>${F.when === 'due' ? 'Nothing to check here' : 'Nothing coming up here'}</h3><p>${F.when === 'due' ? 'See Coming up for the next plants.' : 'Plants appear here once they are watered.'}</p></div>`}`;
+}
+const welcome = () => `<div class="empty">${LOGO}<h3>Your plants are not here yet</h3><p>Bring in your Plant Secretary backup with its photos and history, or add a plant.</p><button class="btn go" data-act="backup">Restore a backup</button><button class="btn" data-act="addplant">Add a plant</button></div>`;
+function vGrid(diary) {
+  const t = diary ? 'Plant diary' : 'My plants';
+  if (!S.plants.length) return `<h1 class="title">${t}</h1>` + welcome();
+  return `<h1 class="title">${t}</h1><p class="sub">${diary ? 'Tap a plant to record flowers, fruit, sickness, pests or notes.' : 'Tap a plant for its care guide and care log.'}</p>
+  <div class="tools"><input type="search" id="q" placeholder="Search name or botanical name" aria-label="Search plants" value="${esc(F.q)}">${diary ? '' : '<button class="btn go" data-act="addplant">Add plant</button>'}</div>${whereSeg()}<div id="cards">${cards(diary)}</div>`;
+}
+function cards(diary) {
+  const q = CARE.norm(F.q), l = S.plants.filter(inWhere).filter(p => !q || CARE.norm(`${p.name} ${p.botanical} ${p.common}`).includes(q)).sort(byName);
+  return l.length ? `<div class="grid">${l.map(p => `<button class="pc" data-act="${diary ? 'opendiary' : 'open'}" data-id="${esc(p.id)}"><span class="im">${img(p, 'big')}</span><span class="nm">${esc(p.name)}</span><span class="bot">${esc(p.botanical)}</span>${diary && active(p).length ? `<span class="tags">${active(p).map(k => `<span class="tag ${k}">${EVT[k]}</span>`).join('')}</span>` : ''}</button>`).join('')}</div>` : `<div class="empty"><h3>No plants match</h3><p>Try another name or choose All.</p></div>`;
+}
+const hero = p => `<div class="hero"><button class="shot" data-act="photo" data-id="${esc(p.id)}" aria-label="Change photo">${thumbs[p.id] ? `<img id="heroimg" src="${thumbs[p.id]}" alt="${esc(p.name)}">` : `<span>${I.plant}<br>Add a photo</span>`}</button>
+  <div><h1 class="title">${esc(p.name)}</h1><p class="bot" style="font-size:16px">${esc(p.botanical || 'Botanical name not set')}</p>${p.common ? `<p class="small">Also called ${esc(p.common)}</p>` : ''}
+  <div class="facts"><span>${I[p.sun]}${SUN[p.sun]}</span><span>${I[p.ph]}${PH[p.ph]}</span><span>${esc(p.location)}</span></div>${p.origin ? `<p class="small" style="margin-top:8px">${esc(p.origin)}</p>` : ''}</div></div>`;
+const buy = l => l.length ? `<ul class="buy">${l.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> at Bunnings</li>`).join('')}</ul>` : '';
+function vPlant(p) {
+  const g = CARE.find(p.botanical), u = p.guide, txt = k => u[k] || g?.[k] || 'No guide for this botanical name yet. Tap Edit guide to add your own.', d = late(p);
+  const sec = (ic, t, k, x = '') => `<section class="sec"><h3>${ic}${t}</h3><p class="pre">${esc(txt(k))}</p>${x}</section>`;
+  const hist = [...p.log].sort((a, b) => a.d < b.d ? 1 : -1);
+  return `<button class="back" data-act="back">‹ My plants</button>${hero(p)}
+  <div class="acts">${Object.entries(ACTS).map(([k, [l, i]]) => `<button class="btn" data-act="log" data-k="${k}" data-id="${esc(p.id)}">${I[i]}${l}</button>`).join('')}</div>
+  <section class="sec"><h3>${I.water}Water check</h3><p>${d > 0 ? `<b class="late">Check now, ${d} day${d > 1 ? 's' : ''} late.</b>` : d === 0 ? '<b>Check today.</b>' : `Next check ${fmt(due(p))} (${ago(due(p))}).`}</p>
+  <div class="step"><button data-act="int" data-v="-1" data-id="${esc(p.id)}" aria-label="One day less">−</button><output>${p.interval} day${p.interval > 1 ? 's' : ''}</output><button data-act="int" data-v="1" data-id="${esc(p.id)}" aria-label="One day more">+</button></div>
+  ${g && g.days !== p.interval ? `<p class="small" style="margin-top:9px">Suggested starting point: ${g.days} days. Pot size and weather change this.</p>` : ''}</section>
+  ${sec(I[p.sun], 'Sunlight', 'sunText')}${sec(I.prune, 'Prune and pinch', 'prune')}${sec(I.feed, 'Plant food', 'food', g && !u.food ? buy(g.foodProducts) : '')}${sec(I.soil, 'Soil and repotting', 'soil', g && !u.soil ? buy(g.soilProducts) : '')}
+  <section class="sec"><h3>Care log</h3><table class="log">${['prune', 'repot', 'feed', 'supplement', 'treat', 'water'].map(k => { const l = last(p, k); return `<tr><th scope="row">Last ${ACTS[k][0].toLowerCase()}</th><td>${l ? `${fmt(l.d)}<br><span class="small">${ago(l.d)}${l.n ? '. ' + esc(l.n) : ''}</span>` : '<span class="small">Not recorded</span>'}</td></tr>`; }).join('')}</table>
+  ${hist.length ? `<details class="key"><summary>Full history (${hist.length})</summary><ul class="hist" style="display:block">${hist.map(l => `<li><div><b>${ACTS[l.k][0]}</b> ${fmt(l.d)}${l.n ? `<br><span class="small">${esc(l.n)}</span>` : ''}</div><button class="x" data-act="dellog" data-id="${esc(p.id)}" data-l="${esc(l.id)}">Delete</button></li>`).join('')}</ul></details>` : ''}</section>
+  ${g ? `<details class="key"><summary>Where this guide comes from</summary><p>${g.level === 'genus' ? `General guidance for ${esc(g.genus[0].toUpperCase() + g.genus.slice(1))}. ` : ''}Summarised from general horticultural guidance and written for Melbourne seasons. Read more:</p><ul class="src" style="display:grid;grid-template-columns:1fr;list-style:disc">${g.sources.map(([t, l]) => `<li style="display:list-item"><a href="${esc(l)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p style="margin-top:8px">Always follow the product label for amounts. Stock varies by store.</p></details>` : ''}
+  <div class="row"><button class="btn" data-act="editguide" data-id="${esc(p.id)}">Edit guide</button><button class="btn" data-act="editplant" data-id="${esc(p.id)}">Edit plant</button></div><div class="row"><button class="btn" data-act="opendiary" data-id="${esc(p.id)}">Open diary</button><button class="btn bad" data-act="delplant" data-id="${esc(p.id)}">Delete plant</button></div>`;
+}
+function vDiary(p) {
+  const ev = [...p.events].sort((a, b) => a.d < b.d ? 1 : -1);
+  return `<button class="back" data-act="back">‹ Plant diary</button>${hero(p)}
+  <div class="acts" style="grid-template-columns:repeat(auto-fit,minmax(100px,1fr))">${Object.entries(EV).map(([k, l]) => `<button class="btn" data-act="event" data-k="${k}" data-id="${esc(p.id)}">${l}</button>`).join('')}</div>
+  <section class="sec"><h3>Notes</h3><textarea id="notes" data-id="${esc(p.id)}" rows="6" aria-label="Notes for ${esc(p.name)}" placeholder="Anything worth remembering about this plant">${esc(p.notes)}</textarea><p class="small">Saves as you type.</p></section>
+  <section class="sec"><h3>What happened</h3>${ev.length ? `<ul class="hist">${ev.map(e => `<li><div><span class="tag ${e.k}">${EV[e.k]}</span> ${fmt(e.d)}${e.end ? `<br><span class="small">Ended ${fmt(e.end)}</span>` : ''}${e.n ? `<p class="pre">${esc(e.n)}</p>` : ''}${e.end || e.k === 'other' ? '' : `<button class="btn" style="margin-top:7px" data-act="endev" data-id="${esc(p.id)}" data-l="${esc(e.id)}">${e.k === 'sick' || e.k === 'pest' ? 'Recovered' : 'Finished'}</button>`}</div><button class="x" data-act="delev" data-id="${esc(p.id)}" data-l="${esc(e.id)}">Delete</button></li>`).join('')}</ul>` : '<p class="small">Nothing recorded yet. Use the buttons above.</p>'}</section>
+  <div class="row"><button class="btn" data-act="open" data-id="${esc(p.id)}">Open care guide</button></div>`;
+}
+function vProjects() {
+  const n = s => S.projects.filter(p => p.status === s).length, l = S.projects.filter(p => p.status === proj).sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1);
+  return `<h1 class="title">Plant projects</h1><p class="sub">Plan the work and tick off materials as you get them.</p><div class="tools"><button class="btn go" style="flex:1" data-act="addproj">Add project</button></div>
+  ${seg('proj', Object.entries(PST).map(([k, v]) => [k, `${v} (${n(k)})`]), proj)}
+  ${l.map(p => { const pl = plant(p.plantId); return `<article class="proj"><h3>${esc(p.title)}</h3><p class="meta">${[pl && esc(pl.name), p.date && fmt(fromInput(p.date))].filter(Boolean).join(', ')}</p>${p.notes ? `<p class="pre" style="margin-top:7px">${esc(p.notes)}</p>` : ''}
+  <ul class="mats">${p.mats.map(m => `<li><label><input type="checkbox" data-mat="${esc(m.id)}" data-id="${esc(p.id)}" ${m.ok ? 'checked' : ''}><span>${esc(m.t)}</span></label><button class="x" data-act="delmat" data-id="${esc(p.id)}" data-l="${esc(m.id)}" aria-label="Remove ${esc(m.t)}">Remove</button></li>`).join('')}</ul>
+  <form class="addm" data-id="${esc(p.id)}"><input name="t" placeholder="Add a material" aria-label="Add a material to ${esc(p.title)}" autocomplete="off"><button class="btn">Add</button></form>
+  <div class="row"><button class="btn" data-act="editproj" data-id="${esc(p.id)}">Edit</button>${Object.entries(PST).filter(([k]) => k !== p.status).map(([k]) => `<button class="btn" data-act="projst" data-v="${k}" data-id="${esc(p.id)}">${{ ongoing: 'Start', future: 'Later', done: 'Finish' }[k]}</button>`).join('')}</div></article>`; }).join('') || `<div class="empty">${LOGO}<h3>No ${PST[proj].toLowerCase()} projects</h3><p>Repotting, propagating, a new garden bed: add it here.</p></div>`}`;
+}
+
+/* ---------- Render and route ---------- */
+function render() {
+  const [a, id] = route, p = id && plant(id);
+  if (id && !p) { location.replace('#' + a); return; }
+  if (heroUrl) { URL.revokeObjectURL(heroUrl); heroUrl = null; }
+  $('#view').innerHTML = (a === 'plants' ? p ? vPlant(p) : vGrid(false) : a === 'diary' ? p ? vDiary(p) : vGrid(true) : a === 'projects' ? vProjects() : vToday()) + `<p class="foot">The Green Thumb Butler, version ${VERSION}</p>`;
+  $('#date').textContent = new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('#ver').textContent = 'Version ' + VERSION;
+  const c = dueCount();
+  $('#nav').innerHTML = [['today', 'Today', 'drop'], ['plants', 'Plants', 'plant'], ['projects', 'Projects', 'project'], ['diary', 'Diary', 'diary']].map(([r, l, i]) => `<a href="#${r}" ${a === r ? 'aria-current="page"' : ''}>${I[i]}${l}${r === 'today' && c ? `<span class="count">${c}</span>` : ''}</a>`).join('');
+  $('#bk').classList.toggle('due', !!S.plants.length && (!S.lastBackup || diff(new Date(), S.lastBackup) >= 14));
+  if (p && thumbs[id]) getPhoto(id).then(b => { const im = $('#heroimg'); if (b && im && route[1] === id) { heroUrl = URL.createObjectURL(b); im.src = heroUrl; } }).catch(() => { });
+}
+function go() {
+  scrolls[route.join('/')] = window.scrollY;
+  const [a, id] = location.hash.slice(1).split('/');
+  $('#toast').hidden = true;
+  route = [['today', 'plants', 'projects', 'diary'].includes(a) ? a : 'today']; if (id) route.push(decodeURIComponent(id));
+  render(); window.scrollTo(0, route[1] ? 0 : scrolls[route.join('/')] || 0);
+}
+const keepOpen = fn => { const o = [...document.querySelectorAll('#view details')].map(d => d.open), y = scrollY; fn(); document.querySelectorAll('#view details').forEach((d, i) => d.open = o[i]); scrollTo(0, y); };
+const commit = () => { save(); keepOpen(render); };
+
+/* ---------- Toast and sheets ---------- */
+let tt;
+function toast(msg, undo) {
+  const t = $('#toast'); clearTimeout(tt); t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button>Undo</button>' : ''}`; t.hidden = false;
+  if (undo) t.lastChild.onclick = () => { t.hidden = true; undo(); }; tt = setTimeout(() => t.hidden = true, undo ? 7000 : 4500);
+}
+const dlg = $('#dlg');
+function sheet(html, onSubmit) {
+  dlg.innerHTML = `<form method="dialog">${html}</form>`; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+  $('form', dlg).onsubmit = e => { e.preventDefault(); if (onSubmit?.(new FormData(e.target), e.target) !== false) dlg.close(); };
+}
+const btns = (go, bad) => `<div class="row"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn ${bad ? 'bad' : 'go'}">${go}</button></div>`;
+const opt = (o, c) => Object.entries(o).map(([k, v]) => `<option value="${esc(k)}" ${k === c ? 'selected' : ''}>${esc(v)}</option>`).join('');
+const ask = (t, m, b, fn) => sheet(`<h2>${esc(t)}</h2><p>${esc(m)}</p>${btns(b, true)}`, fn);
+const today = () => iso(new Date());
+function change(p, msg, fn) { const old = JSON.stringify(p); fn(p); commit(); toast(msg, () => { const i = S.plants.findIndex(x => x.id === p.id); if (i >= 0) { S.plants[i] = JSON.parse(old); commit(); } }); }
+
+function plantForm(p) {
+  const e = p || { name: '', botanical: '', common: '', location: 'Indoor', sun: 'indirect', ph: 'neutral', interval: 7, origin: '' };
+  sheet(`<h2>${p ? 'Edit plant' : 'Add a plant'}</h2>
+  <label class="f">Botanical name<input name="botanical" list="bots" required maxlength="200" value="${esc(e.botanical)}" placeholder="Monstera deliciosa" autocapitalize="sentences" autocorrect="off" spellcheck="false"></label><datalist id="bots">${CARE.names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+  <div class="note" id="found" hidden></div>
+  <label class="f">Your name for it<input name="name" maxlength="200" value="${esc(e.name)}" placeholder="Monstera by the window"></label>
+  <label class="f">Common names<input name="common" maxlength="400" value="${esc(e.common)}" placeholder="Swiss cheese plant"></label>
+  <div class="f2"><label class="f">Where it lives<select name="location">${opt({ Indoor: 'Indoor', Outdoor: 'Outdoor' }, e.location)}</select></label><label class="f">Check every (days)<input name="interval" type="number" inputmode="numeric" min="1" max="120" required value="${e.interval}"></label></div>
+  <div class="f2"><label class="f">Sun<select name="sun">${opt(SUN, e.sun)}</select></label><label class="f">Soil<select name="ph">${opt(PH, e.ph)}</select></label></div>
+  <label class="f">How you got it<input name="origin" maxlength="400" value="${esc(e.origin)}" placeholder="Bought May 2026"></label>
+  ${p ? '' : `<label class="f">Photo<input name="photo" type="file" accept="image/*"></label><label class="f">Last watered<input name="watered" type="date" max="${today()}"></label>`}${btns(p ? 'Save' : 'Add plant')}`, (d, form) => {
+    const v = Object.fromEntries(d), t = k => String(v[k] || '').trim();
+    const upd = { botanical: t('botanical'), name: t('name') || t('common').split(',')[0] || t('botanical'), common: t('common'), location: v.location, sun: v.sun, ph: v.ph, interval: Math.min(120, Math.max(1, Math.round(+v.interval) || 7)), origin: t('origin') };
+    if (p) { change(p, 'Plant updated', x => { if (x.interval !== upd.interval) x.checked = null; Object.assign(x, upd); }); return; }
+    const n = cleanPlant({ ...upd, id: uid() }); if (v.watered) n.log.push({ id: uid(), k: 'water', d: fromInput(v.watered), n: '' });
+    S.plants.push(n); save(); const f = form.photo.files[0];
+    location.hash = 'plants/' + n.id; if (f) setPhoto(n.id, f); setTimeout(() => toast(n.name + ' added'), 60);
+  });
+  const form = $('form', dlg), look = fill => {
+    const g = CARE.find(form.botanical.value), n = $('#found'); n.hidden = !form.botanical.value.trim(); n.className = 'note' + (g ? '' : ' warn');
+    n.textContent = g ? (g.level === 'genus' ? 'Care guide found for this genus.' : 'Care guide found.') + (fill ? ' Sun, soil and days are filled in below. Change them if you like.' : '') : 'No built-in guide for this name. Check the spelling, or set the needs below and write your own guide.';
+    if (g && fill) { form.sun.value = g.sun; form.ph.value = g.ph; form.interval.value = g.days; }
+  };
+  form.botanical.onchange = () => look(true); if (!p) form.botanical.oninput = () => CARE.names.includes(form.botanical.value) && look(true);
+}
+function projForm(p) {
+  const e = p || { title: '', status: proj === 'done' ? 'ongoing' : proj, date: '', notes: '', plantId: '', mats: [] };
+  sheet(`<h2>${p ? 'Edit project' : 'Add a project'}</h2><label class="f">Project<input name="title" required maxlength="200" value="${esc(e.title)}" placeholder="Repot the lemon tree"></label>
+  <div class="f2"><label class="f">Status<select name="status">${opt(PST, e.status)}</select></label><label class="f">Target date<input name="date" type="date" value="${esc(e.date)}"></label></div>
+  <label class="f">Plant<select name="plantId"><option value="">None</option>${opt(Object.fromEntries([...S.plants].sort(byName).map(x => [x.id, x.name])), e.plantId)}</select></label>
+  ${p ? '' : '<label class="f">Materials, one per line<textarea name="mats" rows="4" placeholder="Potting mix&#10;40 cm pot"></textarea></label>'}<label class="f">Notes<textarea name="notes" rows="3">${esc(e.notes)}</textarea></label>${btns(p ? 'Save' : 'Add project')}${p ? `<div class="row"><button type="button" class="btn bad" data-act="delproj" data-id="${esc(p.id)}">Delete project</button></div>` : ''}`, d => {
+    const v = Object.fromEntries(d); if (p) Object.assign(p, cleanProject({ ...p, ...v, mats: p.mats }));
+    else S.projects.push(cleanProject({ ...v, id: uid(), mats: v.mats.split('\n').map(t => ({ t: t.trim() })) }));
+    proj = v.status; commit(); toast(p ? 'Project updated' : 'Project added');
+  });
+}
+async function setPhoto(id, file) {
+  try { const full = await resize(file, 1200, .82), th = await resize(full, 420, .78); await putPhoto(id, full, th); keepOpen(render); toast('Photo saved'); }
+  catch (e) { console.error(e); toast('That photo could not be saved. Try a JPEG or a screenshot of it.'); }
+}
+function pick(accept, fn) { const i = $('#file'); i.value = ''; i.accept = accept; i.onchange = () => i.files[0] && fn(i.files[0]); i.click(); }
+
+/* ---------- Backup and restore ---------- */
+let ready = null;
+const toData = b => new Promise((r, j) => { const f = new FileReader(); f.onload = () => r(f.result); f.onerror = () => j(f.error); f.readAsDataURL(b); });
+function dataBlob(u) { const m = /^data:(image\/[\w.+-]+);base64,(.*)$/s.exec(u); if (!m || m[1].includes('svg')) throw new Error('bad photo'); const b = atob(m[2]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++)a[i] = b.charCodeAt(i); return new Blob([a], { type: m[1] }); }
+async function buildBackup() {
+  const ph = memory ? Object.entries(memPhotos) : await allOf('photos'), ids = new Set(S.plants.map(p => p.id));
+  const parts = [JSON.stringify({ app: 'the-green-thumb-butler', format: 1, version: VERSION, exportedAt: new Date().toISOString(), state: { plants: S.plants, projects: S.projects } }).slice(0, -1), ',"photos":{'];
+  let n = 0; for (const [k, b] of ph) if (ids.has(k)) parts.push((n++ ? ',' : '') + JSON.stringify(k) + ':"' + await toData(b) + '"');
+  parts.push('}}'); return { n, file: new File(parts, `green-thumb-butler-backup-${today()}.json`, { type: 'application/json' }) };
+}
+async function backupSheet() {
+  ready = null;
+  sheet(`<h2>Backup and restore</h2><p>Your plants, photos and history live only in this browser on this device. Save a backup often, and keep it in Files or iCloud Drive.</p>
+  <p class="small" style="margin-top:8px">${S.lastBackup ? `Last backup: ${fmt(S.lastBackup)} (${ago(S.lastBackup)})` : 'No backup saved yet.'}</p>
+  <div class="row"><button type="button" class="btn go" id="dobk" data-act="savebackup" disabled>Preparing backup</button></div>
+  <div class="row"><button type="button" class="btn" data-act="restore">Restore from a file</button></div>
+  <p class="small" style="margin-top:12px">Restore accepts a Green Thumb Butler backup or a Plant Secretary backup. Version ${VERSION}.</p><div class="row"><button type="button" class="btn" data-act="close">Close</button></div>`);
+  const b = $('#dobk');
+  try { ready = await buildBackup(); if (b.isConnected) { b.disabled = false; b.textContent = `Save backup (${(ready.file.size / 1048576).toFixed(1)} MB)`; } } catch (e) { console.error(e); b.textContent = 'Backup could not be prepared'; }
+}
+async function saveBackup() {
+  const f = ready.file, done = () => { S.lastBackup = new Date().toISOString(); commit(); dlg.close(); toast(`Backup saved: ${S.plants.length} plants, ${ready.n} photos`); };
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) {
+    try { await navigator.share({ files: [f] }); return done(); } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); done();
+}
+function fromSecretary(o) {
+  const ls = o.data.localStorage, P = JSON.parse(ls['plant-secretary-v1'] || '[]'), J = JSON.parse(ls['plant-secretary-projects-v1'] || '[]');
+  const map = { Watered: 'water', Repotted: 'repot', Pruned: 'prune', Pinched: 'prune', Fed: 'feed', Treatment: 'treat', Treated: 'treat' };
+  const plants = P.map(p => {
+    const log = (p.history || []).map(h => {
+      const n = str(h.treatment || h.note || h.notes); let k = map[h.type];
+      if (k === 'treat' && /\b(mg|epsom|magnesium|seasol|seaweed|salts)\b/i.test(n) && !/spray|pest|mite|mildew/i.test(n)) k = 'supplement';
+      return { k, d: h.date, n: h.type === 'Pinched' ? 'Pinched' : n };
+    });
+    if (p.lastWatered && !log.some(l => l.k === 'water' && l.d >= p.lastWatered)) log.push({ k: 'water', d: p.lastWatered });
+    const origin = [p.originType, p.originDate && okDate(p.originDate) && new Date(p.originDate).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }), p.propagationMethod, p.rootingMedium].filter(Boolean).join(', ');
+    return { id: p.id, name: p.name, botanical: str(p.botanical).replace(/\.\s*$/, ''), common: p.common, location: p.location, interval: p.wateringCheckDays || p.interval, log, notes: p.notes, origin };
+  });
+  const st = { 'to do': 'future', 'in progress': 'ongoing', done: 'done', completed: 'done', complete: 'done' };
+  return { plants, projects: J.map(j => ({ id: 'ps' + j.id, title: j.title, status: st[str(j.status).toLowerCase()], notes: j.notes, mats: (j.materials || []).map(t => ({ t: str(t.name || t) })) })), photos: o.data.photos || {} };
+}
+async function restore(file) {
+  let d;
+  try {
+    const o = JSON.parse(await file.text());
+    if (o.app === 'the-green-thumb-butler' && Array.isArray(o.state?.plants)) d = { ...o.state, photos: o.photos || {} };
+    else if (o.appName === 'Plant Secretary' && o.data?.localStorage) d = fromSecretary(o); else throw 0;
+    d.plants = d.plants.map(cleanPlant); d.projects = (d.projects || []).map(cleanProject);
+    if (new Set(d.plants.map(p => p.id)).size !== d.plants.length) throw 0;
+  } catch (e) { console.error(e); sheet(`<h2>That file is not a plant backup</h2><p>Choose the .json file saved by The Green Thumb Butler or Plant Secretary. Nothing has been changed.</p><div class="row"><button class="btn go">OK</button></div>`); return; }
+  const ids = d.plants.map(p => p.id).filter(id => d.photos[id]);
+  sheet(`<h2>Restore this backup?</h2><p>It holds ${d.plants.length} plants, ${ids.length} photos and ${d.projects.length} projects.</p>${S.plants.length ? `<div class="note warn">This replaces the ${S.plants.length} plants in the app now.</div>` : ''}${btns('Restore')}`, () => { run(); return false; });
+  async function run() {
+    dlg.innerHTML = '<h2>Restoring</h2><p id="prog">Reading photos</p><p class="small">Keep the app open.</p>'; const stop = e => e.preventDefault(); dlg.addEventListener('cancel', stop);
+    try {
+      const out = []; let bad = 0;
+      for (const [i, id] of ids.entries()) { $('#prog').textContent = `Photo ${i + 1} of ${ids.length}`; try { const b = dataBlob(d.photos[id]); out.push([id, b, await resize(b, 420, .78)]); } catch { bad++; } }
+      const next = { plants: d.plants, projects: d.projects, lastBackup: null, rev: S.rev + 1 };
+      await queue.catch(() => { });
+      if (memory) { Object.keys(memPhotos).forEach(k => delete memPhotos[k]); out.forEach(([k, b]) => memPhotos[k] = b); }
+      else await tx(['state', 'photos', 'thumbs'], 'readwrite', t => { const p = t.objectStore('photos'), h = t.objectStore('thumbs'); p.clear(); h.clear(); out.forEach(([k, b, s]) => { p.put(b, k); h.put(s, k); }); t.objectStore('state').put(next, 'main'); });
+      S = next; Object.keys(thumbs).forEach(k => setThumb(k)); out.forEach(([k, , s]) => setThumb(k, s));
+      dlg.close(); F = { when: 'due', where: 'all', q: '' }; if (location.hash === '#today') render(); else location.hash = 'today';
+      setTimeout(() => toast(`Restored ${S.plants.length} plants and ${out.length} photos${bad ? `. ${bad} photos could not be read` : ''}`), 60);
+    } catch (e) { console.error(e); sheet(`<h2>Restore did not finish</h2><p>Your previous data is unchanged. Free up some space on your device and try again.</p><div class="row"><button class="btn go">OK</button></div>`); }
+    finally { dlg.removeEventListener('cancel', stop); }
+  }
+}
+
+/* ---------- Actions ---------- */
+const A = {
+  close: () => dlg.close(), back: () => location.hash = route[0], open: b => location.hash = 'plants/' + b.id, opendiary: b => location.hash = 'diary/' + b.id,
+  backup: backupSheet, savebackup: saveBackup, restore: () => pick('.json,application/json', restore), addplant: () => plantForm(), addproj: () => projForm(),
+  seg: b => { if (b.n === 'proj') proj = b.v; else F[b.n] = b.v; keepOpen(render); },
+  water: b => change(plant(b.id), plant(b.id).name + ' watered', p => { p.log.push({ id: uid(), k: 'water', d: new Date().toISOString(), n: '' }); p.checked = null; }),
+  notyet: b => { const p = plant(b.id); sheet(`<h2>Still moist?</h2><p>When should I ask about ${esc(p.name)} again?</p><div class="row">${[1, 2, 3].map(n => `<button type="button" class="btn" data-act="snooze" data-id="${esc(p.id)}" data-v="${n}">${n === 1 ? 'Tomorrow' : n + ' days'}</button>`).join('')}</div><div class="row"><button type="button" class="btn" data-act="close">Cancel</button></div>`); },
+  snooze: b => { dlg.close(); change(plant(b.id), `Next check ${b.v === '1' ? 'tomorrow' : 'in ' + b.v + ' days'}`, p => p.checked = { at: new Date().toISOString(), until: addDays(new Date(), +b.v).toISOString() }); },
+  int: b => { const p = plant(b.id); p.interval = Math.min(120, Math.max(1, p.interval + +b.v)); p.checked = null; commit(); },
+  log: b => { const p = plant(b.id), hint = { water: 'Optional', repot: 'Pot size, mix used', prune: 'What you cut or pinched', feed: 'Which plant food', supplement: 'Seasol, Epsom salts', treat: 'Problem and product used' }[b.k];
+    sheet(`<h2>${ACTS[b.k][0]}: ${esc(p.name)}</h2><label class="f">Date<input type="date" name="d" required max="${today()}" value="${today()}"></label><label class="f">Details<textarea name="n" rows="3" placeholder="${hint}"></textarea></label>${btns('Save')}`, f => change(p, ACTS[b.k][0] + ' recorded', x => { x.log.push({ id: uid(), k: b.k, d: fromInput(f.get('d')), n: f.get('n').trim() }); })); },
+  dellog: b => change(plant(b.id), 'Entry deleted', p => p.log = p.log.filter(l => l.id !== b.l)),
+  event: b => { const p = plant(b.id); sheet(`<h2>${EV[b.k]}: ${esc(p.name)}</h2><label class="f">Date<input type="date" name="d" required max="${today()}" value="${today()}"></label><label class="f">Note<textarea name="n" rows="3"></textarea></label>${btns('Save')}`, f => change(p, 'Added to diary', x => x.events.push({ id: uid(), k: b.k, d: fromInput(f.get('d')), n: f.get('n').trim() }))); },
+  endev: b => change(plant(b.id), 'Diary updated', p => p.events.find(e => e.id === b.l).end = new Date().toISOString()),
+  delev: b => change(plant(b.id), 'Diary entry deleted', p => p.events = p.events.filter(e => e.id !== b.l)),
+  editplant: b => plantForm(plant(b.id)),
+  delplant: b => { const p = plant(b.id); ask(`Delete ${p.name}?`, 'Its photo, care log and diary go too. This cannot be undone.', 'Delete plant', () => { S.plants = S.plants.filter(x => x !== p); save(); putPhoto(p.id, null).catch(console.error); location.hash = 'plants'; setTimeout(() => toast(p.name + ' deleted'), 60); }); },
+  editguide: b => { const p = plant(b.id), g = CARE.find(p.botanical), L = { sunText: 'Sunlight', prune: 'Prune and pinch', food: 'Plant food', soil: 'Soil and repotting' };
+    sheet(`<h2>Edit guide</h2><p class="small">Applies to ${esc(p.name)} only. Clear a box to go back to the built-in text.</p>${Object.entries(L).map(([k, l]) => `<label class="f">${l}<textarea name="${k}" rows="5">${esc(p.guide[k] || g?.[k] || '')}</textarea></label>`).join('')}${btns('Save')}`, f => change(p, 'Guide updated', x => { x.guide = {}; for (const k in L) { const v = f.get(k).replace(/\r/g, '').trim(); if (v && v !== g?.[k]) x.guide[k] = v; } })); },
+  photo: b => { if (!thumbs[b.id]) return pick('image/*', f => setPhoto(b.id, f)); sheet(`<h2>Photo</h2><div class="row"><button type="button" class="btn go" data-act="newphoto" data-id="${esc(b.id)}">Choose a new photo</button></div><div class="row"><button type="button" class="btn bad" data-act="delphoto" data-id="${esc(b.id)}">Remove photo</button></div><div class="row"><button type="button" class="btn" data-act="close">Cancel</button></div>`); },
+  newphoto: b => pick('image/*', f => { dlg.close(); setPhoto(b.id, f); }),
+  delphoto: async b => { dlg.close(); await putPhoto(b.id, null); keepOpen(render); toast('Photo removed'); },
+  editproj: b => projForm(S.projects.find(p => p.id === b.id)),
+  projst: b => { const p = S.projects.find(p => p.id === b.id), o = p.status; p.status = b.v; commit(); toast(`Moved to ${PST[b.v].toLowerCase()}`, () => { p.status = o; commit(); }); },
+  delproj: b => { const i = S.projects.findIndex(p => p.id === b.id), [p] = S.projects.splice(i, 1); dlg.close(); commit(); toast('Project deleted', () => { S.projects.splice(i, 0, p); commit(); }); },
+  delmat: b => { const p = S.projects.find(p => p.id === b.id), i = p.mats.findIndex(m => m.id === b.l), [m] = p.mats.splice(i, 1); commit(); toast('Material removed', () => { p.mats.splice(i, 0, m); commit(); }); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) A[b.dataset.act]({ ...b.dataset }); });
+document.addEventListener('change', e => { const m = e.target.dataset.mat; if (m) { S.projects.find(p => p.id === e.target.dataset.id).mats.find(x => x.id === m).ok = e.target.checked; save(); } });
+let nt; const flush = () => { if (nt) { clearTimeout(nt); nt = null; save(); } };
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { F.q = e.target.value; $('#cards').innerHTML = cards(route[0] === 'diary'); }
+  if (e.target.id === 'notes') { plant(e.target.dataset.id).notes = e.target.value; clearTimeout(nt); nt = setTimeout(flush, 500); }
+});
+document.addEventListener('submit', e => { if (!e.target.matches('.addm')) return; e.preventDefault(); const t = e.target.t.value.trim(), id = e.target.dataset.id; if (!t) return; S.projects.find(p => p.id === id).mats.push({ id: uid(), t, ok: false }); commit(); document.querySelector(`.addm[data-id="${CSS.escape(id)}"] input`)?.focus(); });
+addEventListener('hashchange', () => { flush(); if (dlg.open) dlg.close(); go(); });
+let shown = today();
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden) return flush();
+  if (!memory && !dlg.open) { const s = await tx(['state'], 'readonly', t => t.objectStore('state').get('main')).catch(() => null); if (s && s.rev > S.rev) { S = s; for (const [k, b] of await allOf('thumbs')) setThumb(k, b); keepOpen(render); } }
+  if (shown !== today()) { shown = today(); if (!dlg.open && document.activeElement?.id !== 'notes') keepOpen(render); }
+});
+(async () => {
+  $('.logo').innerHTML = LOGO;
+  try { const s = await tx(['state'], 'readonly', t => t.objectStore('state').get('main')); if (s) S = s; for (const [k, b] of await allOf('thumbs')) setThumb(k, b); navigator.storage?.persist?.(); }
+  catch (e) { console.error(e); memory = true; }
+  go(); if (memory) toast('This browser is not saving data. Open the app in a normal Safari or Chrome tab, not private mode.');
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+})();
+
+</script>
+</body>
+</html>
