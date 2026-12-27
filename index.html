@@ -49,20 +49,21 @@ nav a[aria-current]::before{content:"";position:absolute;top:0;width:44px;height
 .key li{display:flex;gap:8px;align-items:center}
 .key svg{width:24px;height:24px;flex:none}
 .sw{width:24px;height:24px;border-radius:7px;flex:none}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:12px;margin-top:14px}
-.tile{border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--l)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:14px}
+.tile{border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--l);aspect-ratio:1}
 .b3{--c:var(--d3);--l:var(--d3l)}.b6{--c:var(--d6);--l:var(--d6l)}.b10{--c:var(--d10);--l:var(--d10l)}.b11{--c:var(--d11);--l:var(--d11l)}
 .tile .open{border:0;background:none;text-align:left;padding:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;flex:1}
-.tile .band{background:var(--c);padding:7px 11px;display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
-.tile .who{display:flex;gap:9px;padding:10px 11px 6px;align-items:center}
-.tile .who img,.tile .who .ph{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.tile .band{background:var(--c);padding:4px 10px;display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.tile .who{display:block;padding:7px 10px 0}
+.tile .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.18}
+.tile .bot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .nm{font-weight:700;font-size:15px;line-height:1.2;display:block}
 .bot{font-style:italic;font-size:12.5px;color:var(--mute);line-height:1.25;display:block;margin-top:2px}
-.needs{display:grid;gap:4px;padding:2px 11px 10px;font-size:13px}
-.needs span{display:flex;gap:7px;align-items:center}
-.needs svg{width:21px;height:21px;flex:none}
+.needs{display:flex;gap:10px;padding:0 10px 5px;margin-top:auto}
+.needs span{display:flex}
+.needs svg{width:27px;height:27px}
 .late{color:var(--alert)}
-.tile .do{display:grid;grid-template-columns:1.25fr 1fr;gap:6px;padding:0 9px 9px}
+.tile .do{display:grid;grid-template-columns:1.25fr 1fr;gap:6px;padding:0 8px 8px}
 .btn{border:1px solid #b9c9bf;background:#fff;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:650;font-size:15px;text-align:center;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn.go{background:var(--livery);border-color:var(--livery);color:#fff}
 .btn.bad{color:var(--alert);border-color:#dfb2a8}
@@ -321,7 +322,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.0.0', DAY = 864e5;
+const VERSION = '1.1.0', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -444,12 +445,12 @@ const dueCount = () => S.plants.filter(p => late(p) >= 0).length;
 const intervalText = d => d === 1 ? 'Daily' : `${d} days`;
 
 function tile(p) {
-  const n = late(p), w = last(p, 'water');
+  const n = late(p);
   const when = n > 0 ? `<span class="late">${n} day${n > 1 ? 's' : ''} late</span>` : n === 0 ? '<span>Today</span>' : `<span>${n === -1 ? 'Tomorrow' : `In ${-n} days`}</span>`;
   return `<article class="tile ${band(p.interval)}"><button class="open" data-act="open" data-id="${esc(p.id)}" aria-label="Open care guide for ${esc(p.name)}">
   <span class="band"><span>${intervalText(p.interval)}</span>${when}</span>
-  <span class="who">${img(p)}<span><span class="nm">${esc(p.name)}</span><span class="bot">${esc(p.botanical)}</span></span></span>
-  <span class="needs"><span>${I[p.sun]}${SUN[p.sun]}</span><span>${I[p.ph]}${PH[p.ph]}</span><span>${I.drop}${w ? 'Watered ' + ago(w.d) : 'No watering yet'}</span></span></button>
+  <span class="who"><span class="nm">${esc(p.name)}</span><span class="bot">${esc(p.botanical)}</span></span>
+  <span class="needs"><span role="img" aria-label="${SUN[p.sun]}">${I[p.sun]}</span><span role="img" aria-label="${PH[p.ph]}">${I[p.ph]}</span></span></button>
   <div class="do"><button class="btn go" data-act="water" data-id="${esc(p.id)}">Watered</button><button class="btn" data-act="notyet" data-id="${esc(p.id)}" aria-label="${esc(p.name)} is still moist, check later">Not yet</button></div></article>`;
 }
 function vToday() {
