@@ -15,7 +15,7 @@
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500..900;1,500..800&display=swap">
 <style>
 :root{--ink:#14261d;--mute:#53675c;--livery:#2a6b46;--plum:#6b46b5;--lilac:#d3c2f0;--lil2:#e6dcf7;--plumink:#3d2f63;--leaf:#2c7a4b;--paper:#f8f5fd;--card:#fff;--line:#e4dcf2;--alert:#a01648;
---d3:#a9d3f5;--d3l:#e3f1fc;--d6:#a6e0cf;--d6l:#e2f5ef;--d10:#f6dc83;--d10l:#fdf5d8;--d11:#d6bff3;--d11l:#f4eefd;--nav:64px}
+--d3:#fbe596;--d3l:#fffae3;--d6:#a3d0f7;--d6l:#e2f1fd;--d10:#d3e9fb;--d10l:#f2f9fe;--d11:#fff;--d11l:#fff;--nav:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{color-scheme:light;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Nunito,ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;overflow-wrap:anywhere}
@@ -176,6 +176,10 @@ nav a{height:auto;border-radius:22px;font-weight:700;font-size:12px;gap:0}nav a[
 @media(min-width:351px) and (max-width:385px){.tile .do button{height:35px}.tile .do svg{width:30px;height:30px}.tile .band{height:25px}}
 .sub svg{width:24px;height:24px;vertical-align:-6px}
 .key .keys li{min-height:32px}.key .sw{width:26px;height:26px;margin:0 3px}
+.b10{box-shadow:0 0 0 1px #c4def4}.b11{box-shadow:0 0 0 1px #d9cdee}.b11 .band{box-shadow:inset 0 -1px 0 #e4dcf2}
+.b11 .open{background:none}.sw{box-shadow:inset 0 0 0 1px rgba(61,47,99,.14)}
+.tile .do button{background:none}.tile .do svg{width:37px;height:37px}
+@media(min-width:351px) and (max-width:385px){.tile .do svg{width:34px;height:34px}}
 
 </style>
 </head>
@@ -209,6 +213,8 @@ nav a{height:auto;border-radius:22px;font-weight:700;font-size:12px;gap:0}nav a[
 <linearGradient id="g-arrow2" gradientUnits="userSpaceOnUse" x1="38" y1="40" x2="10" y2="6"><stop offset="0" stop-color="#b79cf2"/><stop offset=".5" stop-color="#8f6fe0"/><stop offset="1" stop-color="#6b46b5"/></linearGradient>
 <symbol id="i-watered" viewBox="0 0 48 48"><ellipse cx="24" cy="44.5" rx="12" ry="2.6" fill="url(#g-shade)"/><use href="#drop" width="48" height="48" fill="url(#g-drop)"/><path d="M16 30c0-5 2.5-10 5.5-14.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".9"/><circle cx="17.5" cy="35" r="1.8" fill="#fff" opacity=".9"/></symbol>
 <symbol id="i-notyet" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="13" ry="2.4" fill="url(#g-shade)"/><path d="M11.3 17.1A14 14 0 0 1 32.6 12.0" fill="none" stroke="url(#g-arrow)" stroke-width="5.8" stroke-linecap="round"/><path d="M38.1 18.5L27.3 16.5L38.0 7.5Z" fill="url(#g-arrow)" stroke="url(#g-arrow)" stroke-width="2.4" stroke-linejoin="round"/><g transform="rotate(180 24 23)"><path d="M11.3 17.1A14 14 0 0 1 32.6 12.0" fill="none" stroke="url(#g-arrow2)" stroke-width="5.8" stroke-linecap="round"/><path d="M38.1 18.5L27.3 16.5L38.0 7.5Z" fill="url(#g-arrow2)" stroke="url(#g-arrow2)" stroke-width="2.4" stroke-linejoin="round"/></g><path d="M11.4 14.5A15.2 15.2 0 0 1 23.5 7.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".75"/></symbol>
+<linearGradient id="g-grey" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#f4f5f8"/><stop offset=".5" stop-color="#c3c8d3"/><stop offset="1" stop-color="#8b93a5"/></linearGradient>
+<symbol id="i-low" viewBox="0 0 48 48"><ellipse cx="24" cy="41" rx="17" ry="3" fill="url(#g-shade)"/><path d="M12.5 37a9.5 9.5 0 0 1-.7-19A13.5 13.5 0 0 1 37.5 15.7 10.8 10.8 0 0 1 37 37Z" fill="url(#g-grey)"/><path d="M16 19.500c1-4.8 4.6-7.8 9.3-8" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round" opacity=".9"/></symbol>
 </defs></svg>
 <header><div class="wrap"><div class="logo"></div><div class="brand"><b>The Green Thumb Butler</b><span id="date"></span><span id="ver"></span></div><button class="hbtn" id="bk" data-act="backup">Backup</button></div></header>
 <main class="wrap" id="view"></main>
@@ -218,7 +224,7 @@ nav a{height:auto;border-radius:22px;font-weight:700;font-size:12px;gap:0}nav a[
 <input type="file" id="file" hidden>
 <script>
 /* Care library. Guides are chosen by BOTANICAL name (species first, then genus), never by nickname.
-   sun: full (6 h+), part, indirect. ph: acid, neutral, alkaline. days: suggested first check interval. */
+   sun: full (6 h+), part, indirect, low (copes with low light). ph: acid, neutral, alkaline. days: suggested first check interval. */
 const CARE = (() => {
   const B = 'https://www.bunnings.com.au/', S = q => B + 'search/products?q=' + encodeURIComponent(q);
   const PROD = {
@@ -323,12 +329,13 @@ const CARE = (() => {
   add('Hypoestes phyllostachya|Hypoestes', 'indirect', 'neutral', 3, 'lush', 'light', 'Bright filtered light keeps the spots vivid. Too dark and it fades and stretches; too much sun curls the leaves.', 'Pinch tips every few weeks. Snip off flower spikes, since the plant declines after flowering.', ['light']);
   add('Goeppertia insignis|Goeppertia|Calathea|Maranta|Stromanthe|Ctenanthe', 'indirect', 'acid', 4, 'lush', 'light', 'Medium to bright filtered light, never direct sun, which fades and curls the leaves. Enjoys humidity.', 'No shaping needed. Cut brown or tired leaves off at the base. Crispy edges usually mean dry air or salty tap water.', ['light', 'water']);
   add('Spathiphyllum wallisii|Spathiphyllum', 'indirect', 'acid', 5, 'lush', 'indoor', 'Medium to bright indirect light. It lives in shade but flowers far less there.', 'Cut spent flower stems and yellow leaves off at the base. No pinching needed.', ['light', 'water']);
-  add('Dracaena trifasciata|Sansevieria', 'indirect', 'neutral', 14, 'succ', 'light', 'Bright indirect light is best and some gentle sun is fine. Tolerates low light, but then needs even less water.', 'Only remove damaged or yellow leaves at soil level. Cut leaf tips never regrow.', ['snake']);
-  add('Zamioculcas zamiifolia|Zamioculcas', 'indirect', 'neutral', 18, 'aroid', 'light', 'Bright indirect light for new growth; tolerates dim rooms. Direct sun scorches the glossy leaves.', 'No pruning needed. Cut old yellow stems off at the base. Wear gloves, as the sap can irritate.', ['zz', 'light']);
+  add('Dracaena trifasciata|Sansevieria', 'low', 'neutral', 14, 'succ', 'light', 'Bright indirect light is best and some gentle sun is fine. Tolerates low light, but then needs even less water.', 'Only remove damaged or yellow leaves at soil level. Cut leaf tips never regrow.', ['snake']);
+  add('Zamioculcas zamiifolia|Zamioculcas', 'low', 'neutral', 18, 'aroid', 'light', 'Bright indirect light for new growth; tolerates dim rooms. Direct sun scorches the glossy leaves.', 'No pruning needed. Cut old yellow stems off at the base. Wear gloves, as the sap can irritate.', ['zz', 'light']);
   add('Adiantum aethiopicum|Adiantum', 'indirect', 'neutral', 2, 'fern', 'light', 'Bright shade or filtered light. Keep well away from direct sun, heaters and air conditioning.', 'Snip brown fronds at the base. If it dries out completely, cut it all back and keep moist; new fronds usually return.', ['water', 'light']);
   add('Adiantum capillus-veneris', 'indirect', 'alkaline', 2, 'fern', 'light', 'Bright shade or filtered light. Keep well away from direct sun, heaters and air conditioning.', 'Snip brown fronds at the base in late winter, before new growth.', ['water', 'light']);
   add('Nephrolepis|Asplenium|Platycerium|Davallia', 'indirect', 'acid', 4, 'fern', 'light', 'Bright shade or filtered light with humidity. Direct sun burns the fronds.', 'Remove old brown fronds at the base. On staghorns, leave the brown shield fronds in place.', ['water', 'light']);
-  add('Dracaena|Chlorophytum|Aspidistra|Aglaonema|Dieffenbachia|Syngonium|Schefflera', 'indirect', 'neutral', 7, 'aroid', 'indoor', 'Bright to medium indirect light. Shield from hot afternoon sun.', 'Remove yellow or damaged leaves. Shorten leggy stems above a node in spring.', ['light', 'water']);
+  add('Dracaena|Chlorophytum|Dieffenbachia|Syngonium|Schefflera', 'indirect', 'neutral', 7, 'aroid', 'indoor', 'Bright to medium indirect light. Shield from hot afternoon sun.', 'Remove yellow or damaged leaves. Shorten leggy stems above a node in spring.', ['light', 'water']);
+  add('Aspidistra|Aglaonema', 'low', 'neutral', 8, 'aroid', 'light', 'Low to medium light is fine. Keep out of direct sun, which scorches the leaves.', 'Remove yellow or damaged leaves at the base.', ['light', 'water']);
   add('Ficus', 'indirect', 'neutral', 7, 'aroid', 'indoor', 'Very bright indirect light with some gentle morning sun. Dislikes being moved around.', 'Prune in spring to shape. Pinch the top to encourage branching; wear gloves for the milky sap.', ['light', 'water']);
   add('Alocasia|Colocasia|Caladium|Anthurium', 'indirect', 'acid', 5, 'aroid', 'indoor', 'Bright filtered light with warmth and humidity. Direct sun scorches the leaves.', 'Remove yellow leaves and old flowers at the base. No pinching.', ['light', 'water']);
   add('Hoya', 'indirect', 'neutral', 10, 'pep', 'light', 'Bright indirect light with some morning sun helps it flower.', 'Leave the old flower spurs, as they bloom again. Only trim bare or tangled vines.', ['light', 'water']);
@@ -398,7 +405,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.5.0', DAY = 864e5;
+const VERSION = '1.6.0', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -408,7 +415,7 @@ const str = (v, n = 20000) => typeof v === 'string' ? v.slice(0, n) : v == null 
 const svg = (b, v = 24) => `<svg viewBox="0 0 ${v} ${v}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
 const LOGO = '<svg aria-hidden="true" viewBox="52 33 1140 1140" fill="none"><rect x="52" y="33" width="1140" height="1140" rx="256" fill="#d3c2f0"/><defs><clipPath id="canclip"><path d="M506 490 446 940C450 1032 904 1032 908 940L848 490Z"/></clipPath></defs><path d="M850 572C905 500 1046 500 1046 622C1046 730 925 770 884 890" fill="none" stroke="#12352a" stroke-width="82" stroke-linecap="round"/><path d="M850 572C905 500 1046 500 1046 622C1046 730 925 770 884 890" fill="none" stroke="#2f7d50" stroke-width="41" stroke-linecap="round"/><path d="M900 538C960 512 1024 536 1034 600" fill="none" stroke="#4a9c69" stroke-width="12" stroke-linecap="round"/><path d="M296 608 344 566 492 712 462 892Z" fill="#2f7d50" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><path d="M340 598 478 742" stroke="#4a9c69" stroke-width="13" stroke-linecap="round"/><path d="M322 446 346 566 298 612 178 574Z" fill="#2f7d50" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="250" cy="510" rx="97" ry="43" transform="rotate(-41.5 250 510)" fill="#fff" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><g fill="#12352a" transform="rotate(-41.5 250 510)"><circle cx="205" cy="510" r="8.5"/><circle cx="235" cy="498" r="8.5"/><circle cx="235" cy="523" r="8.5"/><circle cx="265" cy="498" r="8.5"/><circle cx="265" cy="523" r="8.5"/><circle cx="295" cy="510" r="8.5"/></g><g clip-path="url(#canclip)"><path d="M430 470H930V1050H430Z" fill="#fff"/><path d="M770 470H930V800H812Z" fill="#e3e6f1"/><path d="M430 716 588 770 677 1004 766 770 924 716V1050H430Z" fill="#2f7d50"/><path d="M838 742 960 705V1050H806C850 960 852 830 838 742Z" fill="#256743"/><path d="M430 716 588 770 677 1004 766 770 924 716" fill="none" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M506 490 446 940C450 1032 904 1032 908 940L848 490Z" fill="none" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="677" cy="490" rx="171" ry="47" fill="#6b4226" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><path d="M677 502C676 455 682 415 702 368M677 452C677 428 673 408 664 388" fill="none" stroke="#12352a" stroke-width="19" stroke-linecap="round"/><path d="M694 378C664 268 742 184 868 180 874 304 806 394 694 378Z" fill="#8fd46a" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><path d="M700 374C806 388 868 300 866 190 838 290 790 340 700 374Z" fill="#66b64c"/><path d="M694 378C664 268 742 184 868 180 874 304 806 394 694 378Z" fill="none" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><path d="M708 356 794 262" stroke="#12352a" stroke-width="12" stroke-linecap="round"/><path d="M666 396C584 406 526 346 526 272 610 266 676 314 666 396Z" fill="#8fd46a" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><path d="M652 378 594 324" stroke="#12352a" stroke-width="12" stroke-linecap="round"/><g transform="translate(677 640) scale(1.06)"><path d="M0 -8C-14-34-52-32-76-10-92 5-108 8-114-2-118-12-108-20-100-14-104-32-130-28-132-4-134 34-88 44-54 38-28 34-10 24 0 8 10 24 28 34 54 38 88 44 134 34 132-4 130-28 104-32 100-14 108-20 118-12 114-2 108 8 92 5 76-10 52-32 14-34 0-8Z" fill="#12352a"/></g><path d="M660 778C630 736 592 722 564 730 556 760 556 798 566 830 598 834 632 818 660 786ZM694 778C724 736 762 722 790 730 798 760 798 798 788 830 756 834 722 818 694 786Z" fill="#8a56d6" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><path d="M645 772 612 762M645 790 614 798M709 772 742 762M709 790 740 798" stroke="#12352a" stroke-width="10" stroke-linecap="round"/><rect x="649" y="750" width="56" height="62" rx="17" fill="#a679ea" stroke="#12352a" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><circle cx="677" cy="868" r="13" fill="#12352a"/><circle cx="677" cy="918" r="13" fill="#12352a"/></svg>';
 const I = {
-  full: pic('full'), part: pic('part'), indirect: pic('indirect'), acid: pic('acid'), neutral: pic('neutral'), alkaline: pic('alkaline'),
+  full: pic('full'), part: pic('part'), indirect: pic('indirect'), low: pic('low'), acid: pic('acid'), neutral: pic('neutral'), alkaline: pic('alkaline'),
   water: pic('watered'),
   repot: svg('<path d="M5 12h14l-1.7 9H6.7Z" fill="#d3c2f0" stroke="#5f4596"/><path d="M12 12V5M12 8C9 8 7.5 6 7.5 3.5 10.5 3.5 12 5 12 8Zm0-1c0-2.5 1.5-4 4.5-4 0 2.5-1.5 4-4.5 4Z" stroke="#2c7a4b"/>'),
   prune: svg('<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M7.8 15.5 17 3M16.2 15.5 7 3"/>'),
@@ -423,7 +430,7 @@ const I = {
 };
 function pic(n) { return `<svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${n}"/></svg>`; }
 
-const SUN = { full: 'Full sun, 6+ hours', part: 'Partial shade', indirect: 'Indirect sunlight' };
+const SUN = { full: 'Full sun, 6+ hours', part: 'Partial shade', indirect: 'Indirect sunlight', low: 'Low light is fine' };
 const PH = { acid: 'Acid-loving soil', neutral: 'Neutral soil', alkaline: 'Alkaline soil' };
 const ACTS = { water: ['Watered', 'water'], repot: ['Repotted', 'repot'], prune: ['Pruned', 'prune'], feed: ['Fed', 'feed'], supplement: ['Supplement', 'supplement'], treat: ['Treated', 'treat'] };
 const EV = { flower: 'Flowered', fruit: 'Started fruiting', sick: 'Got sick', pest: 'Got pests', other: 'Other' };
@@ -442,7 +449,13 @@ const ago = d => { const n = diff(new Date(), d); return n === 0 ? 'today' : n =
 const okDate = d => { const t = new Date(d); return d && !isNaN(t) ? t.toISOString() : null; };
 
 /* ---------- State and storage ---------- */
-let S = { plants: [], projects: [], lastBackup: null, rev: 0 };
+let S = { plants: [], projects: [], lastBackup: null, rev: 0, mig: 1 };
+// One-off updates for data saved by an older version. 1: the low-light group was added.
+function migrate(st) {
+  if ((st.mig || 0) >= 1) return false;
+  st.plants.forEach(p => { if (p.sun === 'indirect' && CARE.find(p.botanical)?.sun === 'low') p.sun = 'low'; });
+  st.mig = 1; return true;
+}
 const thumbs = {}; let dbp = null, memory = false; const memPhotos = {};
 function db() {
   return dbp ||= new Promise((res, rej) => {
@@ -533,7 +546,7 @@ function vToday() {
   <p class="sub">Feel the soil first. Tap ${pic('watered')} once watered, or ${pic('notyet')} to be reminded again.</p>
   ${seg('when', [['due', `Check now (${dueR.length})`], ['next', `Coming up (${next.length})`]], F.when)}${whereSeg()}
   <details class="key"><summary>What the colours and icons mean</summary><div class="keys"><ul><li><i class="sw" style="background:var(--d3)"></i>Up to 3 days</li><li><i class="sw" style="background:var(--d6)"></i>4–6 days</li><li><i class="sw" style="background:var(--d10)"></i>7–10 days</li><li><i class="sw" style="background:var(--d11)"></i>11 days or more</li><li>${pic('watered')}Watered</li><li>${pic('notyet')}Still moist, remind me again</li></ul>
-  <ul><li>${I.full}Full sun, 6+ hours</li><li>${I.part}Partial shade</li><li>${I.indirect}Indirect sunlight</li><li>${I.acid}Acid-loving soil</li><li>${I.neutral}Neutral soil</li><li>${I.alkaline}Alkaline soil</li></ul></div></details>
+  <ul><li>${I.full}Full sun, 6+ hours</li><li>${I.part}Partial shade</li><li>${I.indirect}Indirect sunlight</li><li>${I.low}Low light is fine</li><li>${I.acid}Acid-loving soil</li><li>${I.neutral}Neutral soil</li><li>${I.alkaline}Alkaline soil</li></ul></div></details>
   ${list.length ? `<div class="tiles">${list.map(tile).join('')}</div>` : `<div class="empty">${LOGO}<h3>${F.when === 'due' ? 'Nothing to check here' : 'Nothing coming up here'}</h3><p>${F.when === 'due' ? 'See Coming up for the next plants.' : 'Plants appear here once they are watered.'}</p></div>`}`;
 }
 const welcome = () => `<div class="empty">${LOGO}<h3>Your plants are not here yet</h3><p>Bring in your Plant Secretary backup with its photos and history, or add a plant.</p><button class="btn go" data-act="backup">Restore a backup</button><button class="btn" data-act="addplant">Add a plant</button></div>`;
@@ -672,7 +685,7 @@ const toData = b => new Promise((r, j) => { const f = new FileReader(); f.onload
 function dataBlob(u) { const m = /^data:(image\/[\w.+-]+);base64,(.*)$/s.exec(u); if (!m || m[1].includes('svg')) throw new Error('bad photo'); const b = atob(m[2]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++)a[i] = b.charCodeAt(i); return new Blob([a], { type: m[1] }); }
 async function buildBackup() {
   const ph = memory ? Object.entries(memPhotos) : await allOf('photos'), ids = new Set(S.plants.map(p => p.id));
-  const parts = [JSON.stringify({ app: 'the-green-thumb-butler', format: 1, version: VERSION, exportedAt: new Date().toISOString(), state: { plants: S.plants, projects: S.projects } }).slice(0, -1), ',"photos":{'];
+  const parts = [JSON.stringify({ app: 'the-green-thumb-butler', format: 1, version: VERSION, exportedAt: new Date().toISOString(), state: { plants: S.plants, projects: S.projects, mig: S.mig } }).slice(0, -1), ',"photos":{'];
   let n = 0; for (const [k, b] of ph) if (ids.has(k)) parts.push((n++ ? ',' : '') + JSON.stringify(k) + ':"' + await toData(b) + '"');
   parts.push('}}'); return { n, file: new File(parts, `green-thumb-butler-backup-${today()}.json`, { type: 'application/json' }) };
 }
@@ -725,7 +738,7 @@ async function restore(file) {
     try {
       const out = []; let bad = 0;
       for (const [i, id] of ids.entries()) { $('#prog').textContent = `Photo ${i + 1} of ${ids.length}`; try { const b = dataBlob(d.photos[id]); out.push([id, b, await resize(b, 420, .78)]); } catch { bad++; } }
-      const next = { plants: d.plants, projects: d.projects, lastBackup: null, rev: S.rev + 1 };
+      const next = { plants: d.plants, projects: d.projects, lastBackup: null, rev: S.rev + 1, mig: d.mig || 0 }; migrate(next);
       await queue.catch(() => { });
       if (memory) { Object.keys(memPhotos).forEach(k => delete memPhotos[k]); out.forEach(([k, b]) => memPhotos[k] = b); }
       else await tx(['state', 'photos', 'thumbs'], 'readwrite', t => { const p = t.objectStore('photos'), h = t.objectStore('thumbs'); p.clear(); h.clear(); out.forEach(([k, b, s]) => { p.put(b, k); h.put(s, k); }); t.objectStore('state').put(next, 'main'); });
@@ -781,7 +794,7 @@ document.addEventListener('visibilitychange', async () => {
 });
 (async () => {
   $('.logo').innerHTML = LOGO;
-  try { const s = await tx(['state'], 'readonly', t => t.objectStore('state').get('main')); if (s) S = s; for (const [k, b] of await allOf('thumbs')) setThumb(k, b); navigator.storage?.persist?.(); }
+  try { const s = await tx(['state'], 'readonly', t => t.objectStore('state').get('main')); if (s) { S = s; if (migrate(S)) save(); } for (const [k, b] of await allOf('thumbs')) setThumb(k, b); navigator.storage?.persist?.(); }
   catch (e) { console.error(e); memory = true; }
   go(); if (memory) toast('This browser is not saving data. Open the app in a normal Safari or Chrome tab, not private mode.');
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
