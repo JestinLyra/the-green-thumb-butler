@@ -1,5 +1,5 @@
 // Always tries the newest version first. The saved copy is only used offline.
-const VERSION = '1.20.1', PREFIX = 'green-thumb-butler', CACHE = PREFIX + '-' + VERSION, FONTS = PREFIX + '-fonts';
+const VERSION = '1.20.2', PREFIX = 'green-thumb-butler', CACHE = PREFIX + '-' + VERSION, FONTS = PREFIX + '-fonts';
 const FILES = ['manifest.webmanifest?v=' + VERSION, 'icon-180.png?v=' + VERSION, 'icon-512.png?v=' + VERSION];
 self.addEventListener('install', e => {
   self.skipWaiting();
