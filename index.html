@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#bdebd0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plant Butler">
-<link rel="manifest" href="manifest.webmanifest?v=1.20.0">
-<link rel="icon" href="icon-512.png?v=1.20.0">
-<link rel="apple-touch-icon" href="icon-180.png?v=1.20.0">
+<link rel="manifest" href="manifest.webmanifest?v=1.20.1">
+<link rel="icon" href="icon-512.png?v=1.20.1">
+<link rel="apple-touch-icon" href="icon-180.png?v=1.20.1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500..700&display=swap">
 <style>
@@ -511,7 +511,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.20.0', DAY = 864e5;
+const VERSION = '1.20.1', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -664,7 +664,7 @@ function wxHtml() {
   const [ic, w] = wxInfo(wx.c, wx.day), more = [typeof wx.max === 'number' && `max ${Math.round(wx.max)}°`, typeof wx.rain === 'number' && `rain ${Math.round(wx.rain)}%`].filter(Boolean).join(', ');
   return `${pic(ic)}<span><b>${Math.round(wx.t)}° ${w}</b><small>Altona${more ? ', ' + more : ''}</small></span>`;
 }
-/* Coming up: warn when tomorrow or the day after is forecast above 30 degrees, or with 13 mm of rain or more */
+/* Coming up: warn when tomorrow or the day after is forecast above 30 degrees, or with 13 mm of rain or more, in one day or both together */
 const HOT = 30, WET = 13;
 function alertHtml() {
   if (!Array.isArray(wx?.days) || !(Date.now() - wx.at < 12 * 36e5)) return '';
@@ -673,10 +673,11 @@ function alertHtml() {
     const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, [, t, mm] = wx.days.find(x => x[0] === iso) || [];
     return { day: k === 1 ? 'Tomorrow' : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()], t, mm };
   });
-  const hot = next2.filter(x => typeof x.t === 'number' && Math.round(x.t) > HOT), wet = next2.filter(x => typeof x.mm === 'number' && x.mm >= WET);
+  const hot = next2.filter(x => typeof x.t === 'number' && Math.round(x.t) > HOT), rain = next2.filter(x => typeof x.mm === 'number' && x.mm >= .5),
+    wet = Math.round(next2.reduce((a, x) => a + (x.mm || 0), 0) * 10) / 10 >= WET ? rain : [], big = wet.some(x => x.mm >= WET);
   const bar = (k, title, text) => `<div class="alertbar ${k}">${pic(k)}<span><b>${title}</b><small>${text}</small></span></div>`;
   return (hot.length ? bar('heat', `Hot day${hot.length > 1 ? 's' : ''} ahead`, hot.map(x => `${x.day} ${Math.round(x.t)}°`).join(', ')) : '')
-    + (wet.length ? bar('downpour', 'Heavy rain ahead', wet.map(x => `${x.day} ${Math.round(x.mm)} mm`).join(', ')) : '');
+    + (wet.length ? bar('downpour', big ? 'Heavy rain ahead' : 'Rain adding up', wet.map(x => `${x.day} ${Math.round(x.mm)} mm`).join(', ')) : '');
 }
 async function loadWeather() {
   if ((wx?.days?.[0]?.length === 3 && Date.now() - wx.at < 20 * 6e4) || Date.now() - wxTry < 6e4 || !navigator.onLine) return;
