@@ -232,6 +232,14 @@ nav a svg.pic{width:32px;height:32px}nav a{line-height:1.25;opacity:.92}nav a[ar
 .sq .tx{height:38px;flex:none;width:100%;padding:0 5px;display:grid;place-items:center;text-align:center}
 .sq .nm{font:400 11.5px/16px Pacifico,Quicksand,cursive;padding:1px 2px 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sq .fav{position:absolute;top:0;right:0;width:38px;height:38px}.sq .fav svg{width:21px;height:21px}.sq .fav[aria-pressed=false] svg{opacity:.55}
+/* Propagated mark */
+.prop{display:block;pointer-events:none}.prop svg{display:block}
+.sq .prop{position:absolute;top:5px;left:6px}.sq .prop svg{width:28px;height:28px}
+.pc .prop{flex:none;margin-right:-10px}.pc .prop svg{width:32px;height:32px}
+.chk{display:flex;align-items:center;gap:11px;min-height:46px;font-weight:600}.chk svg{width:30px;height:30px;flex:none}
+label.chk{margin-top:12px}.ticks{margin-top:8px}.ticks .chk{margin:0;border-top:1px solid var(--line)}.ticks .chk:first-child{border-top:0}
+.stick{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:#fff;padding:1px 0 calc(14px + env(safe-area-inset-bottom));margin-bottom:calc(-20px - env(safe-area-inset-bottom))}
+.btn svg.pic{width:28px;height:28px;flex:none}.acts .btn svg.pic{width:40px;height:40px}
 
 </style>
 </head>
@@ -293,6 +301,8 @@ nav a svg.pic{width:32px;height:32px}nav a{line-height:1.25;opacity:.92}nav a[ar
 <symbol id="i-hearton" viewBox="0 0 48 48"><ellipse cx="24" cy="44.8" rx="12" ry="2.4" fill="url(#g-shade)"/><path d="M24 41.5C10 32 5.5 25 5.5 17.5A9.8 9.8 0 0 1 24 13.2 9.8 9.8 0 0 1 42.5 17.5C42.5 25 38 32 24 41.5Z" fill="url(#g-lil)" stroke="#a78be3" stroke-width="1" stroke-linejoin="round"/><path d="M11 18.5c.4-2.8 2-4.7 4.5-5.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".9"/></symbol>
 <radialGradient id="g-lens" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3ebfb"/></radialGradient>
 <symbol id="i-search" viewBox="0 0 48 48"><ellipse cx="20" cy="45" rx="12" ry="2.2" fill="url(#g-shade)"/><path d="M31 27c7 3 9 9 5 16" fill="none" stroke="#9a7fd9" stroke-width="2.6" stroke-linecap="round" stroke-dasharray=".1 4.2"/><g transform="translate(36 47.5) rotate(-35) scale(0.75)"><path d="M0 0C-7-4-8-12 0-19 8-12 7-4 0 0Z" fill="url(#g-mint)"/><path d="M0-3V-13" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></g><circle cx="20" cy="21" r="15" fill="url(#g-lens)"/><circle cx="20" cy="21" r="15" fill="none" stroke="url(#g-lil)" stroke-width="5"/><g transform="translate(20 31.5) rotate(0) scale(0.86)"><path d="M0 0V-9" stroke="#54b985" stroke-width="2.8" stroke-linecap="round"/><path d="M0-7C-1-14-7-16.5-13.5-15.5-13-8.5-7-5 0-7Z" fill="url(#g-mint)"/><path d="M0-9C1-17 7-20 14-19.5 14-12 8-7 0-9Z" fill="url(#g-mint)"/><path d="M4-13c1.5-2 3.5-3.2 6-3.700M-4-10.500c-1.3-1.5-3-2.3-5-2.7" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8" fill="none"/></g><path d="M10 19c.9-3.7 3.3-6.3 6.7-7.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/></symbol>
+<linearGradient id="g-pond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4e8fd"/><stop offset="1" stop-color="#6db7f0"/></linearGradient>
+<symbol id="i-prop" viewBox="0 0 48 48"><ellipse cx="24" cy="45.6" rx="13" ry="2.1" fill="url(#g-shade)"/><path d="M14 21h20c3.5 2.5 5 6 5 10v7a6.5 6.5 0 0 1-6.5 6.500h-17A6.5 6.5 0 0 1 9 38v-7c0-4 1.5-7.5 5-10Z" fill="#f6fbff" stroke="#a9c3e2" stroke-width="1.5"/><path d="M10.8 29.500c4-1.8 9 1.6 13.2 0s9.2 1.6 13.2 0V38a4.8 4.8 0 0 1-4.8 4.800H15.600A4.8 4.8 0 0 1 10.8 38Z" fill="url(#g-pond)"/><path d="M24 34V13" stroke="#45a877" stroke-width="3.6" stroke-linecap="round"/><path d="M24 33.500c-1 2.5-4 2.5-5 5.500M24 33.500c0 2.5 .6 3.5 0 6.500M24 33.500c1 2.5 4 2.5 5 5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M24 17C22.5 7 15 2.5 6 3.5 6.5 13.5 14 19 24 17Z" fill="url(#g-mint)"/><path d="M24 13.500C24.5 4 32 .5 41.5 1.5 41 11 33.5 16 24 13.500Z" fill="url(#g-mint)"/><path d="M29.5 8c1.5-1.7 3.5-2.8 6-3.300M18 11.500c-1.6-1.9-3.6-3-6-3.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" opacity=".85"/><rect x="12" y="18.5" width="24" height="5" rx="2.5" fill="url(#g-lil)"/><path d="M13.2 32v4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/></symbol>
 </defs></svg>
 <header><div class="wrap"><div class="logo"></div><div class="brand"><b>The Green Thumb Butler</b><span id="date"></span><span id="ver"></span></div><button class="hbtn" id="bk" data-act="backup">Backup</button></div></header>
 <main class="wrap" id="view"></main>
@@ -483,7 +493,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.14.1', DAY = 864e5;
+const VERSION = '1.15.0', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -508,6 +518,7 @@ const I = {
 };
 function pic(n) { return `<svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${n}"/></svg>`; }
 
+const propIcon = p => p.prop ? `<span class="prop" role="img" aria-label="Propagated">${pic('prop')}</span>` : '';
 const SUN = { full: 'Full sun, 6+ hours', part: 'Partial shade', indirect: 'Indirect sunlight', low: 'Low light is fine' };
 const PH = { acid: 'Acid-loving soil', neutral: 'Neutral soil', alkaline: 'Alkaline soil' };
 const ACTS = { water: ['Watered', 'water'], repot: ['Repotted', 'repot'], prune: ['Pruned', 'prune'], feed: ['Fed', 'feed'], supplement: ['Supplement', 'supplement'], treat: ['Treated', 'treat'] };
@@ -528,12 +539,14 @@ const ago = d => { const n = diff(new Date(), d); return n === 0 ? 'today' : n =
 const okDate = d => { const t = new Date(d); return d && !isNaN(t) ? t.toISOString() : null; };
 
 /* ---------- State and storage ---------- */
-let S = { plants: [], projects: [], lastBackup: null, rev: 0, mig: 1 };
-// One-off updates for data saved by an older version. 1: the low-light group was added.
+let S = { plants: [], projects: [], lastBackup: null, rev: 0, mig: 2 };
+// One-off updates for data saved by an older version. 1: low-light group added. 2: propagated mark added.
+const MIG = 2, looksPropagated = p => /propagat|cutting/i.test(`${p.name} ${p.origin}`);
 function migrate(st) {
-  if ((st.mig || 0) >= 1) return false;
-  st.plants.forEach(p => { if (p.sun === 'indirect' && CARE.find(p.botanical)?.sun === 'low') p.sun = 'low'; });
-  st.mig = 1; return true;
+  const from = st.mig || 0; if (from >= MIG) return false;
+  if (from < 1) st.plants.forEach(p => { if (p.sun === 'indirect' && CARE.find(p.botanical)?.sun === 'low') p.sun = 'low'; });
+  if (from < 2) st.plants.forEach(p => { p.prop ??= looksPropagated(p); });
+  st.mig = MIG; return true;
 }
 const thumbs = {}; let dbp = null, memory = false; const memPhotos = {};
 function db() {
@@ -594,7 +607,7 @@ function cleanPlant(p) {
     location: p.location === 'Outdoor' ? 'Outdoor' : 'Indoor', sun: SUN[p.sun] ? p.sun : g?.sun || 'indirect', ph: PH[p.ph] ? p.ph : g?.ph || 'neutral',
     interval: n >= 1 && n <= 120 ? n : g?.days || 7, log: list(p.log, ACTS), events: list(p.events, EV), notes: str(p.notes),
     checked: p.checked && okDate(p.checked.at) && okDate(p.checked.until) ? { at: okDate(p.checked.at), until: okDate(p.checked.until) } : null,
-    origin: str(p.origin, 400), fav: !!p.fav, guide: Object.fromEntries(['sunText', 'prune', 'food', 'soil'].filter(k => p.guide && p.guide[k]).map(k => [k, str(p.guide[k])]))
+    origin: str(p.origin, 400), fav: !!p.fav, prop: p.prop === undefined ? looksPropagated(p) : !!p.prop, guide: Object.fromEntries(['sunText', 'prune', 'food', 'soil'].filter(k => p.guide && p.guide[k]).map(k => [k, str(p.guide[k])]))
   };
 }
 const cleanProject = p => ({ id: str(p.id, 80) || uid(), title: str(p.title, 200) || 'Untitled project', status: PST[p.status] ? p.status : 'future', date: /^\d{4}-\d\d-\d\d$/.test(p.date) ? p.date : '', notes: str(p.notes), plantId: str(p.plantId, 80), mats: (Array.isArray(p.mats) ? p.mats : []).map(m => ({ id: str(m.id, 60) || uid(), t: str(m.t, 300), ok: !!m.ok })).filter(m => m.t) });
@@ -635,15 +648,15 @@ function vGrid(diary) {
   if (!diary) {
     const open = F.open || !!F.q;
     return `<div class="thead"><h1 class="title">${t}</h1><button class="find" data-act="search" aria-expanded="${open}" aria-label="${open ? 'Close search' : 'Search plants'}">${pic('search')}</button><button class="btn go" data-act="addplant">Add plant</button></div>
-  ${open ? `<div class="tools"><input type="search" id="q" placeholder="Search name or botanical name" aria-label="Search plants" value="${esc(F.q)}"></div>` : '<p class="sub">Tap a plant for its care guide and care log.</p>'}${whereSeg()}<div id="cards">${cards(false)}</div>`;
+  ${open ? `<div class="tools"><input type="search" id="q" placeholder="Search name or botanical name" aria-label="Search plants" value="${esc(F.q)}"></div>` : '<p class="sub">Tap a plant for its care guide and care log.</p>'}${whereSeg()}<div id="cards">${cards(false)}</div><div class="row"><button class="btn" data-act="markprop">${pic('prop')}Mark propagated plants</button></div>`;
   }
   return `<h1 class="title">${t}</h1><p class="sub">${diary ? 'Tap a plant to record flowers, fruit and notes.' : 'Tap a plant for its care guide and care log.'}</p>
   <div class="tools"><input type="search" id="q" placeholder="Search name or botanical name" aria-label="Search plants" value="${esc(F.q)}">${diary ? '' : '<button class="btn go" data-act="addplant">Add plant</button>'}</div>${whereSeg()}<div id="cards">${cards(diary)}</div>`;
 }
 function cards(diary) {
   const q = CARE.norm(F.q), l = S.plants.filter(inWhere).filter(p => !q || CARE.norm(`${p.name} ${p.botanical} ${p.common}`).includes(q)).sort(byName);
-  if (!diary && l.length) return `<div class="squares">${l.map(p => `<article class="sq"><button class="sqopen" data-act="open" data-id="${esc(p.id)}"><span class="im">${img(p, 'big')}</span><span class="tx"><span class="nm">${esc(p.name)}</span></span></button><button class="fav" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${!!p.fav}" aria-label="Favourite ${esc(p.name)}">${pic(p.fav ? 'hearton' : 'heart')}</button></article>`).join('')}</div>`;
-  return l.length ? `<div class="grid">${l.map(p => `<article class="pc"><button class="pcopen" data-act="${diary ? 'opendiary' : 'open'}" data-id="${esc(p.id)}"><span class="im">${img(p, 'big')}</span><span class="tx"><span class="nm">${esc(p.name)}</span><span class="bot">${esc(p.botanical)}</span>${diary && active(p).length ? `<span class="tags">${active(p).map(k => `<span class="tag ${k}">${EVT[k]}</span>`).join('')}</span>` : ''}</span></button><button class="fav" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${!!p.fav}" aria-label="Favourite ${esc(p.name)}">${pic(p.fav ? 'hearton' : 'heart')}</button></article>`).join('')}</div>` : F.where === 'fav' && !q ? `<div class="empty">${pic('hearton')}<h3>No favourites yet</h3><p>Choose All, then tap the heart on any plant.</p></div>` : `<div class="empty"><h3>No plants match</h3><p>Try another name or choose All.</p></div>`;
+  if (!diary && l.length) return `<div class="squares">${l.map(p => `<article class="sq"><button class="sqopen" data-act="open" data-id="${esc(p.id)}"><span class="im">${img(p, 'big')}</span><span class="tx"><span class="nm">${esc(p.name)}</span></span></button>${propIcon(p)}<button class="fav" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${!!p.fav}" aria-label="Favourite ${esc(p.name)}">${pic(p.fav ? 'hearton' : 'heart')}</button></article>`).join('')}</div>`;
+  return l.length ? `<div class="grid">${l.map(p => `<article class="pc"><button class="pcopen" data-act="${diary ? 'opendiary' : 'open'}" data-id="${esc(p.id)}"><span class="im">${img(p, 'big')}</span><span class="tx"><span class="nm">${esc(p.name)}</span><span class="bot">${esc(p.botanical)}</span>${diary && active(p).length ? `<span class="tags">${active(p).map(k => `<span class="tag ${k}">${EVT[k]}</span>`).join('')}</span>` : ''}</span></button>${propIcon(p)}<button class="fav" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${!!p.fav}" aria-label="Favourite ${esc(p.name)}">${pic(p.fav ? 'hearton' : 'heart')}</button></article>`).join('')}</div>` : F.where === 'fav' && !q ? `<div class="empty">${pic('hearton')}<h3>No favourites yet</h3><p>Choose All, then tap the heart on any plant.</p></div>` : `<div class="empty"><h3>No plants match</h3><p>Try another name or choose All.</p></div>`;
 }
 const hero = p => `<div class="hero"><button class="shot" data-act="photo" data-id="${esc(p.id)}" aria-label="Change photo">${thumbs[p.id] ? `<img id="heroimg" src="${thumbs[p.id]}" alt="${esc(p.name)}">` : `<span>${I.plant}<br>Add a photo</span>`}</button>
   <div><h1 class="title">${esc(p.name)}</h1><p class="bot" style="font-size:16px">${esc(p.botanical || 'Botanical name not set')}</p>${p.common ? `<p class="small">Also called ${esc(p.common)}</p>` : ''}
@@ -731,10 +744,10 @@ function plantForm(p) {
   <label class="f">Common names<input name="common" maxlength="400" value="${esc(e.common)}" placeholder="Swiss cheese plant"></label>
   <div class="f2"><label class="f">Where it lives<select name="location">${opt({ Indoor: 'Indoor', Outdoor: 'Outdoor' }, e.location)}</select></label><label class="f">Check every (days)<input name="interval" type="number" inputmode="numeric" min="1" max="120" required value="${e.interval}"></label></div>
   <div class="f2"><label class="f">Sun<select name="sun">${opt(SUN, e.sun)}</select></label><label class="f">Soil<select name="ph">${opt(PH, e.ph)}</select></label></div>
-  <label class="f">How you got it<input name="origin" maxlength="400" value="${esc(e.origin)}" placeholder="Bought May 2026"></label>
+  <label class="chk"><input type="checkbox" name="prop" ${e.prop ? 'checked' : ''}>${pic('prop')}I propagated this plant</label><label class="f">How you got it<input name="origin" maxlength="400" value="${esc(e.origin)}" placeholder="Bought May 2026"></label>
   ${p ? '' : `<label class="f">Photo<input name="photo" type="file" accept="image/*"></label><label class="f">Last watered<input name="watered" type="date" max="${today()}"></label>`}${btns(p ? 'Save' : 'Add plant')}`, (d, form) => {
     const v = Object.fromEntries(d), t = k => String(v[k] || '').trim();
-    const upd = { botanical: t('botanical'), name: t('name') || t('common').split(',')[0] || t('botanical'), common: t('common'), location: v.location, sun: v.sun, ph: v.ph, interval: Math.min(120, Math.max(1, Math.round(+v.interval) || 7)), origin: t('origin') };
+    const upd = { botanical: t('botanical'), name: t('name') || t('common').split(',')[0] || t('botanical'), common: t('common'), location: v.location, sun: v.sun, ph: v.ph, interval: Math.min(120, Math.max(1, Math.round(+v.interval) || 7)), origin: t('origin'), prop: !!v.prop };
     if (p) { change(p, 'Plant updated', x => { if (x.interval !== upd.interval) x.checked = null; Object.assign(x, upd); }); return; }
     const n = cleanPlant({ ...upd, id: uid() }); if (v.watered) n.log.push({ id: uid(), k: 'water', d: fromInput(v.watered), n: '' });
     S.plants.push(n); save(); const f = form.photo.files[0];
@@ -854,6 +867,7 @@ const A = {
   delplant: b => { const p = plant(b.id); ask(`Delete ${p.name}?`, 'Its photo, care log and notes go too. This cannot be undone.', 'Delete plant', () => { S.plants = S.plants.filter(x => x !== p); save(); putPhoto(p.id, null).catch(console.error); location.hash = 'plants'; setTimeout(() => toast(p.name + ' deleted'), 60); }); },
   editguide: b => { const p = plant(b.id), g = CARE.find(p.botanical), L = { sunText: 'Sunlight', prune: 'Prune and pinch', food: 'Plant food', soil: 'Soil and repotting' };
     sheet(`<h2>Edit guide</h2><p class="small">Applies to ${esc(p.name)} only. Clear a box to go back to the built-in text.</p>${Object.entries(L).map(([k, l]) => `<label class="f">${l}<textarea name="${k}" rows="5">${esc(p.guide[k] || g?.[k] || '')}</textarea></label>`).join('')}${btns('Save')}`, f => change(p, 'Guide updated', x => { x.guide = {}; for (const k in L) { const v = f.get(k).replace(/\r/g, '').trim(); if (v && v !== g?.[k]) x.guide[k] = v; } })); },
+  markprop: () => sheet(`<h2>Propagated plants</h2><p class="small">Tick the plants you grew yourself from a cutting, division or baby plant.</p><div class="ticks">${[...S.plants].sort(byName).map(p => `<label class="chk"><input type="checkbox" name="p" value="${esc(p.id)}" ${p.prop ? 'checked' : ''}>${esc(p.name)}</label>`).join('')}</div><div class="stick">${btns('Save')}</div>`, d => { const on = new Set(d.getAll('p')); S.plants.forEach(p => p.prop = on.has(p.id)); commit(); toast(`${on.size} plant${on.size === 1 ? '' : 's'} marked as propagated`); }),
   search: () => { F.open = !(F.open || F.q); if (!F.open) F.q = ''; keepOpen(render); if (F.open) $('#q').focus(); },
   fav: b => { const p = plant(b.id), on = p.fav = !p.fav; save(); document.querySelectorAll('.fav').forEach(x => { if (x.dataset.id === b.id) { x.setAttribute('aria-pressed', on); x.innerHTML = pic(on ? 'hearton' : 'heart'); } }); },
   photo: b => { if (!thumbs[b.id]) return pick('image/*', f => setPhoto(b.id, f)); sheet(`<h2>Photo</h2><div class="row"><button type="button" class="btn go" data-act="newphoto" data-id="${esc(b.id)}">Choose a new photo</button></div><div class="row"><button type="button" class="btn bad" data-act="delphoto" data-id="${esc(b.id)}">Remove photo</button></div><div class="row"><button type="button" class="btn" data-act="close">Cancel</button></div>`); },
