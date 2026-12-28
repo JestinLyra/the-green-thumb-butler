@@ -12,13 +12,13 @@
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500..900;1,500..800&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500..700&display=swap">
 <style>
 :root{--ink:#14261d;--mute:#53675c;--livery:#a5e4c0;--plum:#6b46b5;--lilac:#d3c2f0;--lil2:#e6dcf7;--plumink:#3d2f63;--leaf:#57bd88;--paper:#f8f5fd;--card:#fff;--line:#e4dcf2;--alert:#a01648;
 --d3:#fdf3cb;--d3l:#fffdf3;--d6:#a3d0f7;--d6l:#e2f1fd;--d10:#eaf5fe;--d10l:#fafdff;--d11:#fff;--d11l:#fff;--nav:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{color-scheme:light;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Nunito,ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;overflow-wrap:anywhere}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Quicksand,Nunito,ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;overflow-wrap:anywhere}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 h1,h2,h3,p{margin:0}
@@ -213,6 +213,13 @@ nav a svg.pic{width:32px;height:32px}nav a{line-height:1.25;opacity:.92}nav a[ar
 @media(prefers-reduced-motion:reduce){.fav svg{transition:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .seg button[data-v=fav]{padding:4px 16px;display:grid;place-items:center;position:relative}.seg button[data-v=fav] svg{width:28px;height:28px}
+/* Fonts: Pacifico for headings and plant names, Quicksand for everything else.
+   Pacifico has one weight and tall letters, so it is never bolded and gets extra line height. */
+.brand b,.title,.sec h3,.proj h3,dialog h2,.hd,.empty h3,.pc .nm{font-family:Pacifico,Quicksand,cursive;font-weight:400;letter-spacing:0;line-height:1.42}
+.brand b{font-size:18px}.title{font-size:24.5px}.pc .nm{font-size:16.5px}.sec h3,.proj h3{font-size:18px}dialog h2{font-size:21px}.empty h3{font-size:20px}
+.pc .bot{margin-top:0}
+.sub,.sec p,.proj p,.key{font-weight:500}.tile .nm{font-weight:700}
+.tile .nm{padding-bottom:3px}.tile .when{margin-top:-3px}
 
 </style>
 </head>
@@ -462,7 +469,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.12.0', DAY = 864e5;
+const VERSION = '1.13.0', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
