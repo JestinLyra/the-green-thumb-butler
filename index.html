@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#bdebd0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plant Butler">
-<link rel="manifest" href="manifest.webmanifest?v=1.19.0">
-<link rel="icon" href="icon-512.png?v=1.19.0">
-<link rel="apple-touch-icon" href="icon-180.png?v=1.19.0">
+<link rel="manifest" href="manifest.webmanifest?v=1.20.0">
+<link rel="icon" href="icon-512.png?v=1.20.0">
+<link rel="apple-touch-icon" href="icon-180.png?v=1.20.0">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500..700&display=swap">
 <style>
@@ -249,8 +249,9 @@ label.chk{margin-top:12px}.ticks{margin-top:8px}.ticks .chk{margin:0;border-top:
 .title.status{font-size:20px;margin-top:2px}.foot a{color:inherit}
 
 /* hot weather alert on Coming up */
-.heat{display:flex;align-items:center;gap:11px;background:#fbdcdc;box-shadow:inset 0 0 0 1px #f2baba;border-radius:26px;padding:9px 16px 9px 11px;margin-top:14px;color:var(--ink,#12352a)}
-.heat svg{width:50px;height:50px;flex:none}.heat b{display:block;font:400 17px/1.4 Pacifico,Quicksand,cursive}.heat small{display:block;font-size:14px;font-weight:600}
+.alertbar{display:flex;align-items:center;gap:11px;background:#fbdcdc;box-shadow:inset 0 0 0 1px #f2baba;border-radius:26px;padding:9px 16px 9px 11px;margin-top:14px;color:var(--ink,#12352a)}
+.alertbar svg{width:50px;height:50px;flex:none}.alertbar b{display:block;font:400 17px/1.4 Pacifico,Quicksand,cursive}.alertbar small{display:block;font-size:14px;font-weight:600}
+.alertbar.downpour{background:#e8eaee;box-shadow:inset 0 0 0 1px #cbd0d9}.alertbar+.alertbar{margin-top:10px}
 
 </style>
 </head>
@@ -289,6 +290,7 @@ label.chk{margin-top:12px}.ticks{margin-top:8px}.ticks .chk{margin:0;border-top:
 <radialGradient id="g-lil" cx=".34" cy=".22" r=".95"><stop offset="0" stop-color="#f1eaff"/><stop offset=".5" stop-color="#cdb9f5"/><stop offset="1" stop-color="#9a7fd9"/></radialGradient>
 <radialGradient id="g-mint" cx=".34" cy=".22" r=".95"><stop offset="0" stop-color="#dcfae6"/><stop offset=".5" stop-color="#9be3b8"/><stop offset="1" stop-color="#54b985"/></radialGradient>
 <radialGradient id="g-heat" cx=".34" cy=".22" r=".95"><stop offset="0" stop-color="#ffc9c9"/><stop offset=".5" stop-color="#f58a8a"/><stop offset="1" stop-color="#e25f5f"/></radialGradient>
+<linearGradient id="g-dgrey" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#d3d6dd"/><stop offset=".5" stop-color="#a2a7b3"/><stop offset="1" stop-color="#6d7382"/></linearGradient>
 <radialGradient id="g-pink" cx=".34" cy=".22" r=".95"><stop offset="0" stop-color="#ffe3ec"/><stop offset=".5" stop-color="#fbb0c8"/><stop offset="1" stop-color="#e87ba1"/></radialGradient>
 <radialGradient id="g-soil" cx=".34" cy=".22" r=".95"><stop offset="0" stop-color="#d9c8c6"/><stop offset=".5" stop-color="#a98f8e"/><stop offset="1" stop-color="#775e61"/></radialGradient>
 <radialGradient id="g-steel" cx=".34" cy=".22" r=".95"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d5dfec"/><stop offset="1" stop-color="#93a5bf"/></radialGradient>
@@ -318,6 +320,7 @@ label.chk{margin-top:12px}.ticks{margin-top:8px}.ticks .chk{margin:0;border-top:
 <symbol id="i-storm" viewBox="0 0 48 48"><g transform="translate(0 -6)"><path d="M12.5 37a9.5 9.5 0 0 1-.7-19A13.5 13.5 0 0 1 37.5 15.7 10.8 10.8 0 0 1 37 37Z" fill="url(#g-grey)"/><path d="M16 19.500c1-4.8 4.6-7.8 9.3-8" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round" opacity=".9"/></g><path d="M26.5 27.5 17.5 38h6l-2 8 10-11.500h-6.500l3-7Z" fill="url(#g-sun)"/></symbol>
 <symbol id="i-moon" viewBox="0 0 48 48"><ellipse cx="23" cy="44.5" rx="12" ry="2.4" fill="url(#g-shade)"/><path d="M26 5.500A18 18 0 1 0 42 29 14.5 14.5 0 0 1 26 5.500Z" fill="url(#g-peri)"/><path d="M12 25c.4-4.5 2.5-8 5.5-10.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none" opacity=".85"/></symbol>
 <symbol id="i-heat" viewBox="0 0 48 48"><ellipse cx="19" cy="45.4" rx="9" ry="2.2" fill="url(#g-shade)"/><rect x="32.67" y="1.26" width="2.66" height="4.20" rx="1.33" transform="rotate(0 34 14)" fill="url(#g-ray)"/><rect x="32.67" y="1.26" width="2.66" height="4.20" rx="1.33" transform="rotate(45 34 14)" fill="url(#g-ray)"/><rect x="32.67" y="1.26" width="2.66" height="4.20" rx="1.33" transform="rotate(90 34 14)" fill="url(#g-ray)"/><rect x="32.67" y="1.26" width="2.66" height="4.20" rx="1.33" transform="rotate(135 34 14)" fill="url(#g-ray)"/><rect x="32.67" y="1.26" width="2.66" height="4.20" rx="1.33" transform="rotate(180 34 14)" fill="url(#g-ray)"/><rect x="32.67" y="1.26" width="2.66" height="4.20" rx="1.33" transform="rotate(225 34 14)" fill="url(#g-ray)"/><rect x="32.67" y="1.26" width="2.66" height="4.20" rx="1.33" transform="rotate(270 34 14)" fill="url(#g-ray)"/><rect x="32.67" y="1.26" width="2.66" height="4.20" rx="1.33" transform="rotate(315 34 14)" fill="url(#g-ray)"/><circle cx="34" cy="14" r="7" fill="url(#g-sun)"/><ellipse cx="31.76" cy="10.92" rx="2.80" ry="1.68" transform="rotate(-32 31.76 10.92)" fill="url(#g-gloss)"/><path d="M13 9a6 6 0 0 1 12 0v19.5a9.6 9.6 0 1 1-12 0Z" fill="url(#g-glass)" stroke="#b39ce8" stroke-width="2"/><circle cx="19" cy="35.5" r="6.2" fill="url(#g-heat)"/><path d="M19 34V13" stroke="#f07c7c" stroke-width="4.4" stroke-linecap="round"/><path d="M25.5 13h3M25.5 18h3M25.5 23h3" stroke="#b39ce8" stroke-width="1.8" stroke-linecap="round"/><path d="M15.7 10v11" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/></symbol>
+<symbol id="i-downpour" viewBox="0 0 48 48"><g transform="translate(8 -5) scale(0.82)"><path d="M12.5 37a9.5 9.5 0 0 1-.7-19A13.5 13.5 0 0 1 37.5 15.7 10.8 10.8 0 0 1 37 37Z" fill="url(#g-dgrey)"/><path d="M16 19.5c1-4.8 4.6-7.8 9.3-8" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round" opacity=".9"/></g><g transform="translate(-1.5 -1.5) scale(0.82)"><path d="M12.5 37a9.5 9.5 0 0 1-.7-19A13.5 13.5 0 0 1 37.5 15.7 10.8 10.8 0 0 1 37 37Z" fill="url(#g-peri)"/><path d="M16 19.5c1-4.8 4.6-7.8 9.3-8" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round" opacity=".9"/></g><path d="M9.5 33l-2.66 7" stroke="#66a8e6" stroke-width="3" stroke-linecap="round"/><path d="M17 33l-4.18 11" stroke="#66a8e6" stroke-width="3" stroke-linecap="round"/><path d="M24.5 33l-2.66 7" stroke="#66a8e6" stroke-width="3" stroke-linecap="round"/><path d="M32 33l-4.18 11" stroke="#66a8e6" stroke-width="3" stroke-linecap="round"/></symbol>
 </defs></svg>
 <header><div class="wrap"><div class="logo"></div><div class="brand"><b>The Green Thumb Butler</b><i>Thyme for your watering, mistress</i><span><span id="date"></span><small id="ver"></small></span></div><button class="hbtn" id="bk" data-act="backup">Backup</button></div></header>
 <main class="wrap" id="view"></main>
@@ -508,7 +511,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.19.0', DAY = 864e5;
+const VERSION = '1.20.0', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -647,7 +650,7 @@ function tile(p) {
 const headDate = d => `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]} ${String(d.getFullYear()).slice(2)}`;
 
 /* ---------- Weather for Altona (Open-Meteo, no key; only the fixed place is sent) ---------- */
-const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-37.87&longitude=144.83&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,precipitation_probability_max&timezone=Australia%2FMelbourne&forecast_days=3';
+const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-37.87&longitude=144.83&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,precipitation_probability_max,precipitation_sum&timezone=Australia%2FMelbourne&forecast_days=3';
 let wx = null, wxTry = 0;
 try { wx = JSON.parse(localStorage.getItem('gtb-weather')); } catch { }
 function wxInfo(c, day) {
@@ -661,26 +664,30 @@ function wxHtml() {
   const [ic, w] = wxInfo(wx.c, wx.day), more = [typeof wx.max === 'number' && `max ${Math.round(wx.max)}°`, typeof wx.rain === 'number' && `rain ${Math.round(wx.rain)}%`].filter(Boolean).join(', ');
   return `${pic(ic)}<span><b>${Math.round(wx.t)}° ${w}</b><small>Altona${more ? ', ' + more : ''}</small></span>`;
 }
-/* Coming up: warn when tomorrow or the day after is forecast above 30 degrees */
-function heatHtml() {
+/* Coming up: warn when tomorrow or the day after is forecast above 30 degrees, or with 13 mm of rain or more */
+const HOT = 30, WET = 13;
+function alertHtml() {
   if (!Array.isArray(wx?.days) || !(Date.now() - wx.at < 12 * 36e5)) return '';
-  const hot = [1, 2].map(k => {
+  const next2 = [1, 2].map(k => {
     const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k);
-    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, t = wx.days.find(x => x[0] === iso)?.[1];
-    return typeof t === 'number' && Math.round(t) > 30 ? `${k === 1 ? 'Tomorrow' : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${Math.round(t)}°` : '';
-  }).filter(Boolean);
-  return hot.length ? `<div class="heat">${pic('heat')}<span><b>Hot day${hot.length > 1 ? 's' : ''} ahead</b><small>${hot.join(', ')}</small></span></div>` : '';
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, [, t, mm] = wx.days.find(x => x[0] === iso) || [];
+    return { day: k === 1 ? 'Tomorrow' : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()], t, mm };
+  });
+  const hot = next2.filter(x => typeof x.t === 'number' && Math.round(x.t) > HOT), wet = next2.filter(x => typeof x.mm === 'number' && x.mm >= WET);
+  const bar = (k, title, text) => `<div class="alertbar ${k}">${pic(k)}<span><b>${title}</b><small>${text}</small></span></div>`;
+  return (hot.length ? bar('heat', `Hot day${hot.length > 1 ? 's' : ''} ahead`, hot.map(x => `${x.day} ${Math.round(x.t)}°`).join(', ')) : '')
+    + (wet.length ? bar('downpour', 'Heavy rain ahead', wet.map(x => `${x.day} ${Math.round(x.mm)} mm`).join(', ')) : '');
 }
 async function loadWeather() {
-  if ((wx?.days && Date.now() - wx.at < 20 * 6e4) || Date.now() - wxTry < 6e4 || !navigator.onLine) return;
+  if ((wx?.days?.[0]?.length === 3 && Date.now() - wx.at < 20 * 6e4) || Date.now() - wxTry < 6e4 || !navigator.onLine) return;
   wxTry = Date.now();
   try {
     const j = await (await fetch(WX_URL)).json(), n = v => typeof v === 'number' ? v : null;
     if (typeof j.current?.temperature_2m !== 'number') return;
-    wx = { at: Date.now(), t: j.current.temperature_2m, c: n(j.current.weather_code), day: j.current.is_day !== 0, max: n(j.daily?.temperature_2m_max?.[0]), rain: n(j.daily?.precipitation_probability_max?.[0]), days: (j.daily?.time || []).map((d, i) => [d, n(j.daily.temperature_2m_max?.[i])]) };
+    wx = { at: Date.now(), t: j.current.temperature_2m, c: n(j.current.weather_code), day: j.current.is_day !== 0, max: n(j.daily?.temperature_2m_max?.[0]), rain: n(j.daily?.precipitation_probability_max?.[0]), days: (j.daily?.time || []).map((d, i) => [d, n(j.daily.temperature_2m_max?.[i]), n(j.daily.precipitation_sum?.[i])]) };
     try { localStorage.setItem('gtb-weather', JSON.stringify(wx)); } catch { }
     if ($('#wx')) $('#wx').innerHTML = wxHtml();
-    if ($('#heat')) $('#heat').innerHTML = heatHtml();
+    if ($('#alerts')) $('#alerts').innerHTML = alertHtml();
   } catch { }
 }
 function vToday() {
@@ -691,7 +698,7 @@ function vToday() {
   return `<div class="hello"><h1 class="title">${hi}.</h1><div id="wx" class="wx">${wxHtml()}</div></div>
   <p class="title status">${c ? `${c} plant${c > 1 ? 's need' : ' needs'} a water check.` : 'Every plant is well and tru-leaf happy'}</p>
   ${c ? `<p class="sub">Feel the soil first. Tap ${pic('watered')} once watered, or ${pic('notyet')} to be reminded again.</p>` : ''}
-  ${seg('tab', [['all', 'All'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor'], ['next', `Coming up (${coming.length})`]], F.tab)}${next ? `<div id="heat" role="status">${heatHtml()}</div>` : ''}
+  ${seg('tab', [['all', 'All'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor'], ['next', `Coming up (${coming.length})`]], F.tab)}${next ? `<div id="alerts" role="status">${alertHtml()}</div>` : ''}
   <details class="key"><summary>What the colours and icons mean</summary><div class="keys"><ul><li><i class="sw" style="background:var(--d3)"></i>Up to 3 days</li><li><i class="sw" style="background:var(--d6)"></i>4–6 days</li><li><i class="sw" style="background:var(--d10)"></i>7–10 days</li><li><i class="sw" style="background:var(--d11)"></i>11 days or more</li><li>${pic('watered')}Watered</li><li>${pic('notyet')}Still moist, remind me again</li></ul>
   <ul><li>${I.full}Full sun, 6+ hours</li><li>${I.part}Partial shade</li><li>${I.indirect}Indirect sunlight</li><li>${I.low}Low light is fine</li><li>${I.acid}Acid-loving soil</li><li>${I.neutral}Neutral soil</li><li>${I.alkaline}Alkaline soil</li></ul></div></details>
   ${list.length ? `<div class="tiles">${list.map(tile).join('')}</div>` : `<div class="empty">${LOGO}<h3>${next ? 'Nothing coming up' : c ? 'Keep calm and carrion flower' : 'Water dew-ty, all done!'}</h3><p>${next ? 'Plants appear here once they are watered.' : c ? 'Tap All to see the plants still waiting.' : 'Every plant is happy. Tap Coming up to see who’s next.'}</p></div>`}`;
