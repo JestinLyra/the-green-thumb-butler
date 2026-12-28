@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#bdebd0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plant Butler">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-512.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest?v=1.18.0">
+<link rel="icon" href="icon-512.png?v=1.18.0">
+<link rel="apple-touch-icon" href="icon-180.png?v=1.18.0">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500..700&display=swap">
 <style>
@@ -502,7 +502,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.17.0', DAY = 864e5;
+const VERSION = '1.18.0', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -831,7 +831,7 @@ async function backupSheet() {
   <p class="small" style="margin-top:8px">${S.lastBackup ? `Last backup: ${fmt(S.lastBackup)} (${ago(S.lastBackup)})` : 'No backup saved yet.'}</p>
   <div class="row"><button type="button" class="btn go" id="dobk" data-act="savebackup" disabled>Preparing backup</button></div>
   <div class="row"><button type="button" class="btn" data-act="restore">Restore from a file</button></div>
-  <p class="small" style="margin-top:12px">Restore accepts a Green Thumb Butler backup or a Plant Secretary backup. Version ${VERSION}.</p><div class="row"><button type="button" class="btn" data-act="close">Close</button></div>`);
+  <p class="small" style="margin-top:12px">Restore accepts a Green Thumb Butler backup or a Plant Secretary backup. Version ${VERSION}.</p><div class="row"><button type="button" class="btn" data-act="update">Check for updates</button></div><div class="row"><button type="button" class="btn" data-act="close">Close</button></div>`);
   const b = $('#dobk');
   try { ready = await buildBackup(); if (b.isConnected) { b.disabled = false; b.textContent = `Save backup (${(ready.file.size / 1048576).toFixed(1)} MB)`; } } catch (e) { console.error(e); b.textContent = 'Backup could not be prepared'; }
 }
@@ -886,8 +886,32 @@ async function restore(file) {
   }
 }
 
+/* ---------- Updates: compare with version.json on the site, then refresh when it is safe ---------- */
+let newer = null, lastLook = 0;
+const older = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] < y[i]; return false; };
+async function lookForUpdate(force) {
+  if (!force && Date.now() - lastLook < 6e4) return null;
+  lastLook = Date.now();
+  const v = (await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json()).version;
+  if (!/^\d+\.\d+\.\d+$/.test(v) || !older(VERSION, v)) return false;
+  newer = v; return true;
+}
+async function applyUpdate(force) {
+  if (!newer) return;
+  const busy = dlg.open || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || !$('#toast').hidden;
+  if (!force && busy) return;
+  try { if (!force && sessionStorage.getItem('gtb-tried') === newer) return; sessionStorage.setItem('gtb-tried', newer); } catch { if (!force) return; }
+  flush(); await queue.catch(() => { });
+  const reg = await navigator.serviceWorker?.getRegistration?.().catch(() => null); reg?.update().catch(() => { });
+  location.replace(location.pathname + '?v=' + newer + location.hash);
+}
+const autoUpdate = () => lookForUpdate().then(() => applyUpdate()).catch(() => { });
+setInterval(() => { if (!document.hidden) autoUpdate(); }, 5 * 6e4);
+setInterval(() => { if (newer && !document.hidden) applyUpdate(); }, 5000);
+
 /* ---------- Actions ---------- */
 const A = {
+  update: async () => { try { if (await lookForUpdate(true)) { toast('Updating to version ' + newer); dlg.close(); await applyUpdate(true); } else { dlg.close(); toast('You have the newest version, ' + VERSION); } } catch { dlg.close(); toast('Could not check. Are you online?'); } },
   close: () => dlg.close(), back: () => location.hash = route[0], open: b => location.hash = 'plants/' + b.id, opendiary: b => location.hash = 'diary/' + b.id,
   backup: backupSheet, savebackup: saveBackup, restore: () => pick('.json,application/json', restore), addplant: () => plantForm(), addproj: () => projForm(),
   seg: b => { if (b.n === 'proj') proj = b.v; else F[b.n] = b.v; keepOpen(render); },
@@ -928,7 +952,7 @@ addEventListener('hashchange', () => { flush(); if (dlg.open) dlg.close(); go();
 let shown = today();
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) return flush();
-  loadWeather();
+  loadWeather(); autoUpdate();
   if (!memory && !dlg.open) { const s = await tx(['state'], 'readonly', t => t.objectStore('state').get('main')).catch(() => null); if (s && s.rev > S.rev) { S = s; for (const [k, b] of await allOf('thumbs')) setThumb(k, b); keepOpen(render); } }
   if (shown !== today()) { shown = today(); if (!dlg.open && document.activeElement?.id !== 'notes') keepOpen(render); }
 });
@@ -937,7 +961,9 @@ document.addEventListener('visibilitychange', async () => {
   try { const s = await tx(['state'], 'readonly', t => t.objectStore('state').get('main')); if (s) { S = s; if (migrate(S)) save(); } for (const [k, b] of await allOf('thumbs')) setThumb(k, b); navigator.storage?.persist?.(); }
   catch (e) { console.error(e); memory = true; }
   go(); if (memory) toast('This browser is not saving data. Open the app in a normal Safari or Chrome tab, not private mode.');
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { });
+  autoUpdate();
+  try { const was = localStorage.getItem('gtb-version'); if (was && older(was, VERSION)) toast('Updated to version ' + VERSION); localStorage.setItem('gtb-version', VERSION); } catch { }
 })();
 
 </script>
