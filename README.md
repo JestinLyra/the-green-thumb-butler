@@ -1,6 +1,6 @@
 # The Green Thumb Butler
 
-A plant care web app: water checks, care guides, projects and plant notes. Version 1.15.0.
+A plant care web app: water checks, care guides, projects and plant notes. Version 1.15.1.
 
 ## Put it online
 
