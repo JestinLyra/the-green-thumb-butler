@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#bdebd0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plant Butler">
-<link rel="manifest" href="manifest.webmanifest?v=1.18.0">
-<link rel="icon" href="icon-512.png?v=1.18.0">
-<link rel="apple-touch-icon" href="icon-180.png?v=1.18.0">
+<link rel="manifest" href="manifest.webmanifest?v=1.18.1">
+<link rel="icon" href="icon-512.png?v=1.18.1">
+<link rel="apple-touch-icon" href="icon-180.png?v=1.18.1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500..700&display=swap">
 <style>
@@ -502,7 +502,7 @@ const CARE = (() => {
 
 </script>
 <script>
-const VERSION = '1.18.0', DAY = 864e5;
+const VERSION = '1.18.1', DAY = 864e5;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -672,12 +672,12 @@ function vToday() {
   const next = F.tab === 'next', coming = S.plants.filter(p => late(p) < 0);
   const list = (next ? coming : S.plants.filter(p => late(p) >= 0 && (F.tab === 'all' || p.location.toLowerCase() === F.tab))).sort((a, b) => late(b) - late(a) || byName(a, b));
   return `<div class="hello"><h1 class="title">${hi}.</h1><div id="wx" class="wx">${wxHtml()}</div></div>
-  <p class="title status">${c ? `${c} plant${c > 1 ? 's need' : ' needs'} a water check.` : 'Leaf it to me.'}</p>
+  <p class="title status">${c ? `${c} plant${c > 1 ? 's need' : ' needs'} a water check.` : 'Every plant is well and tru-leaf happy'}</p>
   ${c ? `<p class="sub">Feel the soil first. Tap ${pic('watered')} once watered, or ${pic('notyet')} to be reminded again.</p>` : ''}
   ${seg('tab', [['all', 'All'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor'], ['next', `Coming up (${coming.length})`]], F.tab)}
   <details class="key"><summary>What the colours and icons mean</summary><div class="keys"><ul><li><i class="sw" style="background:var(--d3)"></i>Up to 3 days</li><li><i class="sw" style="background:var(--d6)"></i>4–6 days</li><li><i class="sw" style="background:var(--d10)"></i>7–10 days</li><li><i class="sw" style="background:var(--d11)"></i>11 days or more</li><li>${pic('watered')}Watered</li><li>${pic('notyet')}Still moist, remind me again</li></ul>
   <ul><li>${I.full}Full sun, 6+ hours</li><li>${I.part}Partial shade</li><li>${I.indirect}Indirect sunlight</li><li>${I.low}Low light is fine</li><li>${I.acid}Acid-loving soil</li><li>${I.neutral}Neutral soil</li><li>${I.alkaline}Alkaline soil</li></ul></div></details>
-  ${list.length ? `<div class="tiles">${list.map(tile).join('')}</div>` : `<div class="empty">${LOGO}<h3>${next ? 'Nothing coming up' : c ? 'Nothing stems to need you here' : 'Water dew-ty, all done!'}</h3><p>${next ? 'Plants appear here once they are watered.' : c ? 'Tap All to see the plants still waiting.' : 'Every plant is happy. Tap Coming up to see who’s next.'}</p></div>`}`;
+  ${list.length ? `<div class="tiles">${list.map(tile).join('')}</div>` : `<div class="empty">${LOGO}<h3>${next ? 'Nothing coming up' : c ? 'Keep calm and carrion flower' : 'Water dew-ty, all done!'}</h3><p>${next ? 'Plants appear here once they are watered.' : c ? 'Tap All to see the plants still waiting.' : 'Every plant is happy. Tap Coming up to see who’s next.'}</p></div>`}`;
 }
 const welcome = () => `<div class="empty">${LOGO}<h3>Your plants are not here yet</h3><p>Bring in your Plant Secretary backup with its photos and history, or add a plant.</p><button class="btn go" data-act="backup">Restore a backup</button><button class="btn" data-act="addplant">Add a plant</button></div>`;
 function vGrid(diary) {
